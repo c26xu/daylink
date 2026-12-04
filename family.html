@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Daylink Wireframe</title>
+<!DOCTYPE html>
+<title>Daylink Family</title>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Daylink Family">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Momo+Trust+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap">
@@ -384,6 +385,18 @@ b, strong, h1, h2, h3, .btn, .pill, .chip, .tab, .seg button, .pbtn, .big, .link
 .fsbtn.on{display:grid}
 html,body{height:100dvh}
 
+/* Home live preview + paywall */
+.livecard { display: block; width: 100%; }
+.livecard[hidden], .link[hidden], .card.link[data-upsell][hidden], .htile[hidden], .hgrid[hidden], .paywall[hidden] { display: none !important; }
+#hm-feed { display: block; margin-top: 6px; }
+#hm-feed .entry { padding: 10px 0; }
+#hm-feed .entry > span.tx { display: block; }
+#hm-feed .mchip { margin-top: 4px; }
+.lockwrap { position: relative; }
+.locked #act-body { filter: blur(7px); pointer-events: none; user-select: none; }
+.paywall { position: absolute; left: 0; right: 0; top: 90px; display: grid; justify-items: center; text-align: center; gap: 16px; padding: 26px 22px; }
+.paywall b { font-size: 18px; line-height: 1.35; }
+
 /* Mood */
 .mchip { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px 0 6px; border-radius: 13px; font-family: var(--head); font-style: normal; font-size: 13px; font-weight: 600; margin-top: 6px; }
 .mchip svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
@@ -462,7 +475,7 @@ html,body{height:100dvh}
       <li><button data-go="lock">Lock screen alert <span>10</span></button></li>
       <li><button data-go="home">Home screen banner <span>11</span></button></li>
     </ol>
-    <small>Start on Home, then tap into each tile. Update preferences live under your profile in the top corner. Use filters, cards, checkboxes and dropdowns in the phone. Items 10 and 11 show how an alert reaches the caregiver’s phone. Live activity needs Daylink Plus: start it from Daylink plans.</small>
+    <small>Start on Home, then tap into each tile. Update preferences live under your profile in the top corner. Use filters, cards, checkboxes and dropdowns in the phone. Items 10 and 11 show how an alert reaches the caregiver’s phone. Margaret has Daylink Plus. Other residents see a locked Live activity screen.</small>
   </aside>
 
   <div class="phone" id="phone">
@@ -470,13 +483,10 @@ html,body{height:100dvh}
       <span>2:30</span>
       <div class="ind"><span style="width:16px;height:9px"></span><span style="width:14px;height:9px;border-radius:5px"></span><span style="width:22px;height:10px;border-radius:3px"></span></div>
     </div>
-    <div class="apphead"><div class="brand"><button class="hback" id="hback" aria-label="Back" hidden><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><span class="logo"><svg viewBox="64 44 340 280" aria-hidden="true"><circle cx="181" cy="88" r="30" fill="#9dbeff"/><path d="M218 143H145A52 52 0 0 0 145 247H288" fill="none" stroke="#9dbeff" stroke-width="30" stroke-linecap="round"/><circle cx="277" cy="128" r="30" fill="#4a6697"/><path d="M178 192H320A52 52 0 0 1 320 296H252" fill="none" stroke="#4a6697" stroke-width="30" stroke-linecap="round"/></svg></span><b>Daylink</b></div><button class="me" data-go="profile" id="me" aria-label="Your profile and settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button></div>
-    <button class="resident" id="resbar" aria-label="Switch resident" aria-haspopup="listbox" aria-expanded="false">
-      <span class="av" id="r-av">MH</span>
-      <span class="who"><b id="r-name">Margaret Hayes</b><span>Maple Grove · Long-term care</span></span>
-      <span class="chev"><svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
-    </button>
-    <div class="resmenu" id="resmenu" role="listbox" hidden></div>
+    <div class="apphead"><div class="brand"><button class="hback" id="hback" aria-label="Back" hidden><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><span class="logo"><svg viewBox="64 44 340 280" aria-hidden="true"><circle cx="181" cy="88" r="30" fill="#9dbeff"/><path d="M218 143H145A52 52 0 0 0 145 247H288" fill="none" stroke="#9dbeff" stroke-width="30" stroke-linecap="round"/><circle cx="277" cy="128" r="30" fill="#4a6697"/><path d="M178 192H320A52 52 0 0 1 320 296H252" fill="none" stroke="#4a6697" stroke-width="30" stroke-linecap="round"/></svg></span><b id="brandname">Daylink Plus</b></div><button class="me" data-go="profile" id="me" aria-label="Your profile and settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button></div>
+    <!-- Presenter control, not part of the product -->
+    <button id="resbar" aria-label="Demo: switch resident" aria-haspopup="listbox" aria-expanded="false" style="position:absolute;z-index:36;right:16px;bottom:20px;width:48px;height:48px;padding:0;display:grid;place-items:center;border-radius:50%;background:#fff;color:#111;border:2px dashed #111;box-shadow:0 8px 22px rgba(0,0,0,.28);font:700 20px ui-monospace,Menlo,monospace;text-align:center">⇄</button>
+    <div class="resmenu" id="resmenu" role="listbox" style="top:auto;bottom:74px;left:auto;right:16px;width:290px;z-index:36;border:2px dashed #111" hidden></div>
 
     <div class="scroll" id="scroll">
 
@@ -484,6 +494,8 @@ html,body{height:100dvh}
       <section class="screen" id="s-activity" data-screen="activity" hidden>
         <h2 class="t">Activity</h2>
         <p class="sub" style="display:flex;align-items:center;gap:8px;margin-top:8px"><span class="pill plus">PLUS</span> <span id="livestate">Connecting…</span></p>
+        <div class="lockwrap">
+        <div id="act-body">
         <div class="chips" id="chips" style="margin-top:14px">
           <button class="chip" data-f="all" aria-pressed="true">All</button>
           <button class="chip" data-f="meals" aria-pressed="false">Meals</button>
@@ -507,6 +519,13 @@ html,body{height:100dvh}
           </div>
         </div>
         <p class="note" style="margin-top:18px"><span id="lastrec">Waiting for new updates · Local times</span></p>
+        </div>
+        <div class="paywall card" id="paywall" hidden>
+          <span class="btmark"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+          <b>Upgrade to premium to unlock live activity</b>
+          <button class="btn fill" data-go="plans">Upgrade to Premium</button>
+        </div>
+        </div>
       </section>
 
       <!-- 1 HOME -->
@@ -522,12 +541,17 @@ html,body{height:100dvh}
         <div class="card hero" style="margin-top:12px">
           <div class="row" style="justify-content:space-between"><span class="pill">MOOD UPDATE</span><span class="meta" style="font-size:14px">Oct 8–14</span></div>
           <p class="lead" id="hm-mood" style="margin-top:12px"></p>
+          <div class="mchart" id="hm-chart" style="margin-top:14px"></div>
           <button class="btn fill" data-go="mood" style="margin-top:16px">See the mood update</button>
         </div>
-        <h3 style="margin-top:24px">Explore</h3>
-        <div class="hgrid">
-          <button class="htile" data-go="activity" id="t-act"><span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M3 5h.01M3 12h.01M3 19h.01M8 5h13M8 12h13M8 19h13"/></svg></span><b>Live activity</b><span class="d" id="t-act-d"></span></button>
-          <button class="htile" data-go="plans"><span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7ZM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7Z"/></svg></span><b>Daylink plans</b><span class="d" id="t-plan-d"></span></button>
+        <button class="card hero livecard" id="hm-live" data-go="activity" style="margin-top:12px">
+          <span class="row"><span class="pill">ACTIVITY LOG</span></span>
+          <span id="hm-feed"></span>
+          <span class="btn fill" style="margin-top:12px">View full activity log</span>
+        </button>
+        <div class="hgrid" id="hm-grid" style="margin-top:12px">
+          <button class="htile" data-go="activity" id="t-act" style="position:relative"><span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M3 5h.01M3 12h.01M3 19h.01M8 5h13M8 12h13M8 19h13"/></svg></span><b>Live activity</b><span class="d" id="t-act-d"></span><span class="pill plus" style="position:absolute;top:16px;right:16px;margin:0">PLUS</span></button>
+          <button data-upsell class="htile" data-go="plans"><span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7ZM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7Z"/></svg></span><b>Daylink plans</b><span class="d" id="t-plan-d"></span></button>
         </div>
         <button class="card tint link" data-go="guide" style="margin-top:12px;display:flex">
           <span class="badge" style="background:var(--card)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3 M12 17h.01"/></svg></span>
@@ -544,8 +568,8 @@ html,body{height:100dvh}
         </div>
         <h3 style="margin-top:26px">Settings</h3>
         <button class="card link" data-go="updates" style="display:flex"><span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg></span><span style="flex:1"><b>Update preferences</b><span class="d">What your summary covers and when it arrives</span></span><span class="ci"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span></button>
-        <button class="card link" data-go="plans" style="display:flex"><span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7"/></svg></span><span style="flex:1"><b>Daylink plan</b><span class="d" id="pf-plan"></span></span><span class="ci"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span></button>
-        <button class="card link" data-go="residents" style="display:flex"><span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></svg></span><span style="flex:1"><b>Residents</b><span class="d">Margaret, Harold and Ines</span></span><span class="ci"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span></button>
+        <button data-upsell class="card link" data-go="plans" style="display:flex"><span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7"/></svg></span><span style="flex:1"><b>Daylink plan</b><span class="d" id="pf-plan"></span></span><span class="ci"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span></button>
+        <button class="card link" data-go="residents" style="display:flex"><span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></svg></span><span style="flex:1"><b>Residents</b><span class="d">Margaret, Harold, Ines and Walter</span></span><span class="ci"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span></button>
         <button class="card link" data-go="setup" style="display:flex"><span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg></span><span style="flex:1"><b>Connect a bracelet</b><span class="d">Add another resident by Bluetooth</span></span><span class="ci"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span></button>
         <button class="card link" data-go="lock" style="display:flex"><span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><span style="flex:1"><b>Preview your weekly alert</b><span class="d">See how it appears on your lock screen</span></span><span class="ci"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span></button>
         <p class="note" style="margin-top:18px">Preferences apply only to your notifications. Other caregivers’ choices stay the same.</p>
@@ -566,7 +590,7 @@ html,body{height:100dvh}
           <div id="sm-moments"></div>
           <p class="note">This summary describes bracelet scans, not health or care quality. For care questions, contact Maple Grove.</p>
         </div>
-        <button class="card tint link" data-go="plans" style="margin-top:18px;display:flex">
+        <button data-upsell class="card tint link" data-go="plans" style="margin-top:18px;display:flex">
           <span class="badge" style="background:var(--card)"><svg class="i" viewBox="0 0 24 24"><path d="M5 8a6 6 0 0 1 0 8M9 5a11 11 0 0 1 0 14"/><circle cx="17" cy="12" r="2"/></svg></span>
           <span style="flex:1"><b>Want live updates?</b><span class="d">Daylink Plus · from $6.99/month</span></span>
           <span class="ci"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span>
@@ -657,7 +681,7 @@ html,body{height:100dvh}
         <h3 style="margin-top:24px">Weekly summary</h3>
         <div id="sched"></div>
         <p class="note" id="freqnote">One weekly AI summary of the categories you choose. Included free with every Daylink account.</p>
-        <button class="card tint link" data-go="plans" style="margin-top:20px;display:flex">
+        <button data-upsell class="card tint link" data-go="plans" style="margin-top:20px;display:flex">
           <span style="flex:1"><b>Want live updates? Try Daylink Plus</b><span class="d">Get each scan as it happens. $9.99/month, or $6.99/month billed annually.</span></span>
           <span class="ci"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span>
         </button>
@@ -678,8 +702,8 @@ html,body{height:100dvh}
       <section class="screen" id="s-plans" data-screen="plans" hidden>
         <h2 class="t">Daylink plans</h2>
         <p class="sub">Choose how you stay in touch with <span class="rn">Margaret</span></p>
-        <div class="card plan" style="margin-top:16px"><div class="row" style="justify-content:space-between"><b style="font-size:17px">Free</b><span class="pill">INCLUDED</span></div><p style="font-size:24px;font-weight:600;margin-top:6px">$0</p><p class="meta" style="margin-top:6px">A weekly AI summary of how <span class="rn">Margaret</span> is doing, sent once a week. Included with every Daylink account.</p></div>
-        <div class="card plan on" style="margin-top:12px"><div class="row" style="justify-content:space-between"><b style="font-size:17px">Daylink Plus</b><span class="pill plus">PLUS</span></div><p style="font-size:24px;font-weight:600;margin-top:6px">$9.99<span style="font-size:14px;font-weight:500"> /month</span></p><p class="meta" style="margin-top:6px">Live updates as each scan arrives, plus the Activity feed. Or $6.99/month when billed annually.</p></div>
+        <div class="card plan" id="plan-free" style="margin-top:16px"><div class="row" style="justify-content:space-between"><b style="font-size:17px">Free</b><span class="pill">INCLUDED</span></div><p style="font-size:24px;font-weight:600;margin-top:6px">$0</p><p class="meta" style="margin-top:6px">A weekly AI summary of how <span class="rn">Margaret</span> is doing, sent once a week. Included with every Daylink account.</p></div>
+        <div class="card plan" id="plan-plus" style="margin-top:12px"><div class="row" style="justify-content:space-between"><b style="font-size:17px">Daylink Plus</b><span class="pill plus">PLUS</span></div><p style="font-size:24px;font-weight:600;margin-top:6px">$9.99<span style="font-size:14px;font-weight:500"> /month</span></p><p class="meta" style="margin-top:6px">Live updates as each scan arrives, plus the Activity feed. Or $6.99/month when billed annually.</p></div>
         <div class="card tint" style="margin-top:12px;display:flex;gap:12px;align-items:flex-start"><span class="badge" style="background:var(--card)"><svg class="i" viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7ZM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7Z"/></svg></span><span><b>Bracelet included</b><p class="meta" style="margin-top:6px"><span class="rn">Margaret</span>’s bracelet is covered in Maple Grove’s regular fees. There is no separate $50 charge for families.</p></span></div>
         <button class="btn fill" id="plusbtn" style="margin-top:16px">Start Daylink Plus</button>
         <p class="note">Cancel anytime. Your weekly summary stays free. This is a demo, so no payment is taken.</p>
@@ -697,7 +721,7 @@ html,body{height:100dvh}
       </div>
       <div id="v-home" hidden>
         <div class="sb" aria-hidden="true"><span>2:10</span><span>●●●</span></div>
-        <button class="notif banner" data-open="events"><span class="ai" id="ni4"></span><span class="nb"><span class="nh">DAYLINK PLUS<span>now</span></span><b><span class="rn">Margaret</span> joined music group</b><span class="nt">Bracelet scan · Music room · 2:10 PM</span></span></button>
+        <button class="notif banner" data-open="events"><span class="ai" id="ni4"></span><span class="nb"><span class="nh">DAYLINK PLUS<span>now</span></span><b>Margaret joined music group</b><span class="nt">Bracelet scan · Music room · 2:10 PM</span></span></button>
         <div class="grid" id="appgrid"></div>
         <div class="dock" id="dock"></div>
       </div>
@@ -715,7 +739,7 @@ html,body{height:100dvh}
 (function () {
   var names = ['setup', 'btperm', 'btfind', 'bthelp', 'btconfirm', 'btday', 'btdone', 'start', 'summaries', 'activity', 'updates', 'plans', 'residents', 'guide', 'profile', 'mood'];
   var parent = { summaries: 'start', activity: 'start', plans: 'start', residents: 'start', profile: 'start', guide: 'start', updates: 'profile', setup: 'residents', btperm: 'setup', btfind: 'btperm', bthelp: 'setup', btconfirm: 'btfind', btday: 'btconfirm', btdone: 'start' };
-  var plus = false;
+  var plus = true;
   var hist = [], curScreen = 'start';
   var wave = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8a6 6 0 0 1 0 8M9 5a11 11 0 0 1 0 14"/><circle cx="17" cy="12" r="2"/></svg>';
   var ovl = document.getElementById('ovl');
@@ -741,13 +765,12 @@ html,body{height:100dvh}
     }
     ovl.hidden = true; closeRes();
     if (names.indexOf(name) < 0) name = 'start';
-    if (name === 'activity' && !plus && !fromHash) { name = 'plans'; toast('Live activity is part of Daylink Plus. Start it here to try it.'); }
     names.forEach(function (n) { document.getElementById('s-' + n).hidden = n !== name; });
+    if (name === 'start' && curScreen !== 'start') { greetPick = 1 - greetPick; greet(); }
     if (!isBack && curScreen && curScreen !== name) hist.push(curScreen);
     curScreen = name;
     document.getElementById('hback').hidden = name === 'start';
     document.getElementById('me').setAttribute('aria-current', name === 'profile' ? 'true' : 'false');
-    document.getElementById('resbar').hidden = !(name === 'start' || name === 'summaries' || name === 'activity' || name === 'mood');
     document.querySelectorAll('#rail button').forEach(function (b) {
       b.setAttribute('aria-current', b.dataset.go === name ? 'true' : 'false');
     });
@@ -770,7 +793,11 @@ html,body{height:100dvh}
     ines: { n: 'Ines Okafor', f: 'Ines', i: 'IA', sub: 'Maple Grove · Long-term care',
       short: 'Ines seems to be doing well this week. She was more social than usual, joined a music group, and her mealtimes stayed regular.',
       lead: 'Ines seems to be doing well this week. She was more social than usual, joined a music group, and her mealtimes stayed regular. Staff most often noted her mood as happy, especially around mealtimes.',
-      st: [12, 5, 4], mo: ['Two meal scans most days, at her usual times · Dining room', 'Medication times were recorded at her usual time · Care station', '4 group activities, including music group today at 2:10 PM'] }
+      st: [12, 5, 4], mo: ['Two meal scans most days, at her usual times · Dining room', 'Medication times were recorded at her usual time · Care station', '4 group activities, including music group today at 2:10 PM'] },
+    walter: { n: 'Walter Brennan', f: 'Walter', i: 'WB', sub: 'Maple Grove · Long-term care',
+      short: 'Walter seems to be doing well this week. His routine stayed steady and he joined several group activities.',
+      lead: 'Walter seems to be doing well this week. His routine stayed steady and he joined several group activities. Staff most often noted his mood as calm, with a quieter day on Sunday.',
+      st: [12, 5, 4], mo: ['Two meal scans most days, at his usual times · Dining room', 'Medication times were recorded at his usual time · Care station', '4 group activities, including music group today at 2:10 PM'] }
   };
   var MOOD = {
     margaret: { days: ['Calm', 'Happy', 'Okay', 'Calm', 'Happy', 'Calm', 'Happy'], feed: ['Happy', 'Calm', 'Happy', 'Calm', 'Calm', 'Okay'],
@@ -778,7 +805,9 @@ html,body{height:100dvh}
     harold: { days: ['Calm', 'Calm', 'Okay', 'Happy', 'Calm', 'Okay', 'Calm'], feed: ['Calm', 'Calm', 'Calm', 'Okay', 'Okay', 'Calm'],
       sc: [3.9, 4.0, 3.0, 4.6, 3.9, 3.1, 4.0] },
     ines: { days: ['Happy', 'Happy', 'Calm', 'Happy', 'Calm', 'Happy', 'Happy'], feed: ['Happy', 'Happy', 'Calm', 'Happy', 'Calm', 'Calm'],
-      sc: [4.7, 4.6, 3.9, 4.7, 4.0, 4.6, 4.8] }
+      sc: [4.7, 4.6, 3.9, 4.7, 4.0, 4.6, 4.8] },
+    walter: { days: ['Calm', 'Okay', 'Calm', 'Low', 'Calm', 'Happy', 'Calm'], feed: ['Calm', 'Happy', 'Okay', 'Calm', 'Low', 'Calm'],
+      sc: [3.9, 3.1, 4.0, 2.2, 3.9, 4.6, 4.0] }
   };
   var DAYS = ['Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed'];
   var MORDER = ['Happy', 'Calm', 'Okay', 'Low', 'Upset'];
@@ -796,12 +825,14 @@ html,body{height:100dvh}
   var MOODBY = {
     margaret: { 'Group activities': [4, 0, 0, 0, 0], 'Meals': [5, 5, 2, 0, 0], 'Medication time': [0, 3, 2, 0, 0] },
     harold: { 'Group activities': [2, 2, 0, 0, 0], 'Meals': [2, 8, 2, 0, 0], 'Medication time': [0, 3, 2, 0, 0] },
-    ines: { 'Meals': [10, 2, 0, 0, 0], 'Group activities': [3, 1, 0, 0, 0], 'Medication time': [0, 4, 1, 0, 0] }
+    ines: { 'Meals': [10, 2, 0, 0, 0], 'Group activities': [3, 1, 0, 0, 0], 'Medication time': [0, 4, 1, 0, 0] },
+    walter: { 'Group activities': [2, 2, 0, 0, 0], 'Meals': [2, 6, 3, 1, 0], 'Medication time': [0, 3, 2, 0, 0] }
   };
   var MTEXT = {
     margaret: 'Margaret’s mood stayed between calm and happy all week. Friday, Monday and today were her brightest days, and Saturday was a little quieter. She seemed happiest during group activities, including today’s music group.',
     harold: 'Harold’s mood was mostly calm this week. Sunday was his brightest day, and Saturday and Tuesday were a little flatter. He seemed happiest during group activities and settled at mealtimes.',
-    ines: 'Ines’s mood was bright most of the week. She was happy on five of seven days, and especially so around mealtimes: 10 of her 12 meals were noted as happy.'
+    ines: 'Ines’s mood was bright most of the week. She was happy on five of seven days, and especially so around mealtimes: 10 of her 12 meals were noted as happy.',
+    walter: 'Walter’s mood was mostly calm this week. Tuesday was his brightest day and Sunday was quieter. He seemed happiest during group activities.'
   };
   function lvl(v) { return MORDER[Math.max(0, Math.min(4, 5 - Math.round(v)))]; }
   function renderMood() {
@@ -844,8 +875,6 @@ html,body{height:100dvh}
   var chevR = '<svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>';
   function renderRes() {
     var r = RES[cur];
-    document.getElementById('r-av').textContent = r.i;
-    document.getElementById('r-name').textContent = r.n;
     document.getElementById('sm-sub').textContent = 'How ' + r.f + ' is doing this week';
     document.getElementById('sm-lead').textContent = r.lead;
     var lb = ['meals', 'medication', 'groups'];
@@ -880,16 +909,65 @@ html,body{height:100dvh}
     var r = RES[cur];
     document.getElementById('hm-lead').textContent = r.short;
     document.getElementById('hm-next').textContent = 'Next summary arrives ' + sched.day + ' at ' + sched.time;
+    plus = cur === 'margaret';
+    renderLive();
     var d = document.getElementById('t-act-d');
-    d.innerHTML = plus ? 'Scans as they happen <span class="pill plus">ON</span>' : 'Live scans <span class="pill plus">PLUS</span>';
+    d.innerHTML = plus ? 'Scans as they happen <span class="pill plus">ON</span>' : 'Live scans';
     document.getElementById('t-plan-d').textContent = plus ? 'Daylink Plus is on' : 'You are on Free';
     document.getElementById('pf-plan').textContent = plus ? 'Daylink Plus · $9.99/month' : 'Free · weekly summary';
     document.getElementById('pf-sub').textContent = 'Caregiver for ' + r.n;
     document.querySelectorAll('.rn').forEach(function (e) { e.textContent = r.f; });
     document.getElementById('plusbtn').textContent = plus ? 'Daylink Plus is on' : 'Start Daylink Plus';
-    var h = document.getElementById('hm-hello'); h.textContent = 'Good afternoon';
+    greet();
   }
 
+
+  /* Plan state, home live preview and mood chart. Both read the activity list (newest first). */
+  var LIVE = {}; /* resident -> moods from the database, newest first */
+  function renderLive() {
+    document.getElementById('brandname').textContent = plus ? 'Daylink Plus' : 'Daylink';
+    document.querySelectorAll('[data-upsell]').forEach(function (e) { e.hidden = plus; });
+    document.getElementById('hm-live').hidden = !plus;
+    document.getElementById('plan-free').classList.toggle('on', !plus);
+    document.getElementById('plan-plus').classList.toggle('on', plus);
+    document.getElementById('hm-grid').hidden = plus;
+    document.getElementById('paywall').hidden = plus;
+    document.getElementById('s-activity').classList.toggle('locked', !plus);
+    var body = document.getElementById('act-body'); body.inert = !plus; body.setAttribute('aria-hidden', String(!plus));
+    var entries = [].slice.call(document.querySelectorAll('#list .entry'));
+    document.getElementById('hm-feed').innerHTML = entries.slice(0, 4).map(function (e) {
+      var chip = e.querySelector('.mchip');
+      return '<span class="entry"><time>' + e.querySelector('time').innerHTML + '</time><span class="tx"><b>' + e.querySelector('.tx b').innerHTML + '</b>' + (chip ? chip.outerHTML : '') + '</span></span>';
+    }).join('');
+    var moods = (LIVE[cur] || []).concat(MOOD[cur].feed).slice(0, 6).reverse();
+    document.getElementById('hm-chart').innerHTML = miniChart(moods);
+  }
+  function miniChart(moods) {
+    if (!moods.length) return '';
+    var W = 320, H = 124, L = 26, R = 12, T = 12, B = 12, v = moods.map(function (m) { return SC[m]; });
+    function X(i) { return v.length === 1 ? (L + W - R) / 2 : L + (W - L - R) * i / (v.length - 1); }
+    function Y(n) { return T + (H - T - B) * (5 - n) / 4; }
+    var pts = v.map(function (n, i) { return X(i).toFixed(1) + ',' + Y(n).toFixed(1); });
+    var hi = v.lastIndexOf(Math.max.apply(null, v)), lo = v.indexOf(Math.min.apply(null, v));
+    var grid = [5, 3, 1].map(function (n) { return '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(n) + '" y2="' + Y(n) + '" class="gl"/>'; }).join('');
+    var ends = [['Happy', 5], ['Upset', 1]].map(function (e) { return mface(e[0]).replace('<svg ', '<svg class="ef" x="1" y="' + (Y(e[1]) - 9) + '" width="18" height="18" '); }).join('');
+    var dots = v.map(function (n, i) {
+      var cls = i === hi ? 'dt hi' : i === lo ? 'dt lo' : 'dt';
+      return '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(n).toFixed(1) + '" r="' + (i === hi || i === lo ? 6 : 4.5) + '" class="' + cls + '"/>';
+    }).join('');
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Mood at the last ' + v.length + ' scans: ' + moods.join(', ') + '">' + grid + ends +
+      '<path d="M' + X(0).toFixed(1) + ',' + Y(1) + ' L' + pts.join(' L') + ' L' + X(v.length - 1).toFixed(1) + ',' + Y(1) + ' Z" class="ar"/><polyline points="' + pts.join(' ') + '" class="ln"/>' + dots + '</svg>';
+  }
+
+  /* Greeting follows the time on the viewer's device */
+  var greetPick = Math.random() < 0.5 ? 0 : 1;
+  function greet() {
+    var hr = new Date().getHours();
+    var part = hr >= 5 && hr < 12 ? 'Good morning. ' : hr >= 12 && hr < 17 ? 'Good afternoon. ' : hr >= 17 && hr < 22 ? 'Good evening. ' : '';
+    document.getElementById('hm-hello').textContent = !part ? 'Still up? We’re here.' :
+      part + (greetPick ? 'Let’s check in.' : 'Here’s how ' + RES[cur].f + '’s doing.');
+  }
+  setInterval(greet, 60000);
 
   /* Bracelet set-up */
   var DEVS = [{ id: 'DL-48217F', sig: 'Strong signal · Closest' }, { id: 'DL-30951', sig: 'Weak signal · Further away' }];
@@ -918,7 +996,7 @@ html,body{height:100dvh}
     document.querySelectorAll('#chips .chip').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.f === f ? 'true' : 'false'); });
     var shown = 0;
     document.querySelectorAll('#list .entry').forEach(function (e) {
-      var on = (f === 'all' || e.dataset.cat === f) && (!e.dataset.live || cur === 'margaret');
+      var on = f === 'all' || e.dataset.cat === f;
       e.hidden = !on; e.style.display = on ? '' : 'none';
       if (on) shown++;
     });
@@ -940,7 +1018,7 @@ html,body{height:100dvh}
   });
 
   /* Frequency and schedule dropdowns */
-  var DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  var SDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
   var TIMES = ['7:00 AM', '12:00 PM', '6:00 PM', '9:00 PM'];
   var sched = { q: 'weekly', day: 'Sunday', time: '6:00 PM' };
   var notes = {
@@ -958,7 +1036,7 @@ html,body{height:100dvh}
   function renderSched() {
     var h = '';
     if (sched.q === 'daily') h = row('Send daily at', 'time', TIMES);
-    if (sched.q === 'weekly') h = row('Send weekly on', 'day', DAYS) + row('At', 'time', TIMES);
+    if (sched.q === 'weekly') h = row('Send weekly on', 'day', SDAYS) + row('At', 'time', TIMES);
     document.getElementById('sched').innerHTML = h;
     document.getElementById('freqnote').textContent = notes[sched.q];
     if (typeof renderHome === 'function' && document.getElementById('hm-next')) renderHome();
@@ -1017,12 +1095,12 @@ html,body{height:100dvh}
     if (!o) return;
     var d = o.dataset.open;
     if (d === 'summaries') { go('summaries'); return; }
-    plus = true; renderHome(); filter(d); go('activity');
+    cur = 'margaret'; renderRes(); renderMood(); renderHome(); filter(d); go('activity');
   });
 
 
   document.getElementById('plusbtn').addEventListener('click', function () {
-    plus = true; renderHome(); toast('Daylink Plus is on for this demo. Live activity is now open on Home.');
+    toast('This is a demo, so no payment is taken.');
   });
   saveBtn.addEventListener('click', function () {
     saveBtn.textContent = 'Saved';
@@ -1038,7 +1116,6 @@ html,body{height:100dvh}
       var dest = g.dataset.go;
       if (dest === 'activity' && g.classList.contains('tab')) filter('all');
       if (dest === 'activity' && g.classList.contains('btn')) filter('all');
-      if (dest === 'activity' && g.closest('#rail')) { plus = true; renderHome(); }
       go(dest); return;
     }
     var n = e.target.closest('[data-note]');
@@ -1055,59 +1132,75 @@ html,body{height:100dvh}
     go(prev, false, true);
   });
   window.addEventListener('hashchange', function () { go(location.hash.slice(1), true); });
+  /* Live data: staff logs from the handheld (Firestore) */
+  (function () {
+    var CODES = { mh: 'margaret', hr: 'harold', io: 'ines', wc: 'walter' };
+    var KIND = { 'Breakfast': 'meals', 'Lunch': 'meals', 'Dinner': 'meals', 'Snack': 'meals', 'Medication time': 'medication', 'Group activity': 'events', 'Left Maple Grove': 'leaving', 'Returned to Maple Grove': 'leaving', 'Doctor visit': 'events' };
+    var list = document.getElementById('list'), state = document.getElementById('livestate');
+    var samples = [].slice.call(list.children), seen = null, loaded = Date.now();
+    var head = document.getElementById('todayhead');
+    function clock(at) { return new Date(at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
+    function day(at) {
+      var d = new Date(at), y = new Date(); y.setDate(y.getDate() - 1);
+      if (d.toDateString() === new Date().toDateString()) return '';
+      return d.toDateString() === y.toDateString() ? 'Yesterday' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    }
+    var banner = document.createElement('button');
+    banner.className = 'notif'; banner.hidden = true;
+    banner.style.cssText = 'position:absolute;z-index:40;left:12px;right:12px;top:10px;width:auto;background:#fff';
+    document.getElementById('phone').appendChild(banner);
+    var bannerT;
+    banner.addEventListener('click', function () { banner.hidden = true; filter('all'); go('activity'); });
+    function notify(x) {
+      banner.innerHTML = '<span class="ai">' + wave + '</span><span class="nb"><span class="nh">DAYLINK PLUS<span>now</span></span><b>New update about Margaret</b><span class="nt">' + x.activity + ' · Mood: ' + x.mood + ' · ' + clock(x.at) + '</span></span>';
+      banner.hidden = false; clearTimeout(bannerT);
+      bannerT = setTimeout(function () { banner.hidden = true; }, 6000);
+    }
+    document.addEventListener('click', function (e) { if (e.target.closest('[data-res]')) { banner.hidden = true; chips(); } });
+    function chips() { var c = document.querySelector('#chips .chip[aria-pressed="true"]'); filter(c ? c.dataset.f : 'all'); }
+    function show(entries) {
+      var mine = entries.filter(function (x) { return x.res === 'margaret'; });
+      LIVE = {};
+      entries.forEach(function (x) { (LIVE[x.res] = LIVE[x.res] || []).push(x.mood); });
+      list.innerHTML = '';
+      if (!mine.length) samples.forEach(function (el) { list.appendChild(el); });
+      mine.forEach(function (x) {
+        var el = document.createElement('div'), d = day(x.at);
+        el.className = 'entry'; el.dataset.cat = KIND[x.activity];
+        el.innerHTML = '<time>' + clock(x.at) + (d ? '<br><small>' + d + '</small>' : '') + '</time><div class="tx"><b>' + x.activity + '</b><span>' + (x.manual ? 'Entered by staff' : 'Bracelet scan') + '</span><i class="mchip m-' + x.mood + '">' + mface(x.mood) + x.mood + '</i></div><span class="ic">' + wave + '</span>';
+        list.appendChild(el);
+      });
+      if (mine.length) {
+        var allToday = mine.every(function (x) { return !day(x.at); });
+        head.textContent = allToday ? 'Today · ' + new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : 'Recent activity';
+        document.getElementById('lastrec').textContent = 'Last received ' + (day(mine[0].at) || 'today') + ' at ' + clock(mine[0].at) + ' · Local times';
+      }
+      renderLive(); chips();
+    }
+    if (!window.firebase) { state.textContent = 'Offline'; return; }
+    firebase.initializeApp({ apiKey: 'AIzaSyAbJ7-9rwNeEv0aFwhjIQDgULHjEpC-gl0', authDomain: 'daylink-cd26b.firebaseapp.com', projectId: 'daylink-cd26b' });
+    firebase.firestore().collection('entries').orderBy('at', 'desc').limit(300).onSnapshot({ includeMetadataChanges: true }, function (snap) {
+      state.textContent = snap.metadata.fromCache ? 'Reconnecting…' : 'Live updates on';
+      var entries = [], fresh = null;
+      snap.docs.forEach(function (doc) {
+        var x = doc.data(), res = CODES[x.residentId], at = Number(x.at);
+        if (!res || !KIND.hasOwnProperty(x.activity) || !SC.hasOwnProperty(x.mood)) return;
+        var e = { id: doc.id, res: res, at: at, activity: x.activity, mood: x.mood, manual: !!x.manual };
+        entries.push(e);
+        if (!fresh && seen && !seen[doc.id] && res === 'margaret' && at > loaded - 60000) fresh = e;
+      });
+      if (!snap.metadata.fromCache || entries.length) { seen = seen || {}; entries.forEach(function (e) { seen[e.id] = true; }); }
+      show(entries);
+      if (fresh && cur === 'margaret') notify(fresh);
+    }, function (err) { console.warn(err); state.textContent = 'Not connected: ' + err.code; });
+  })();
+
   renderHome();
   filter('all');
-  plus = true; renderHome();
-  go(location.hash.slice(1) || 'activity', true);
-
-  /* Daylink Plus: Margaret's entries arrive as staff log them */
-  var loaded = Date.now(), rows = {}, list = document.getElementById('list'), state = document.getElementById('livestate');
-  var MOODS = ['Happy', 'Calm', 'Okay', 'Low', 'Upset'];
-  var KIND = { 'Breakfast': 'meals', 'Lunch': 'meals', 'Dinner': 'meals', 'Snack': 'meals', 'Medication time': 'medication', 'Group activity': 'events', 'Left Maple Grove': 'leaving', 'Returned to Maple Grove': 'leaving', 'Doctor visit': 'doctor' };
-  var MOUTH = { Happy: 'M8 13.5c1.2 3.2 6.8 3.2 8 0', Calm: 'M9 14.5c1.5 1.3 4.5 1.3 6 0', Okay: 'M9 15h6', Low: 'M9 16c1.5-1.4 4.5-1.4 6 0', Upset: 'M8.5 16.5c1.2-2.6 5.8-2.6 7 0' };
-  function face(m) { return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="' + MOUTH[m] + '"/></svg>'; }
-  document.getElementById('todayhead').textContent = 'Today · ' + new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-  var banner = document.createElement('button');
-  banner.className = 'notif'; banner.hidden = true;
-  banner.style.cssText = 'position:absolute;z-index:40;left:12px;right:12px;top:10px;width:auto;background:#fff';
-  document.getElementById('phone').appendChild(banner);
-  var bannerT;
-  banner.addEventListener('click', function () { banner.hidden = true; cur = 'margaret'; renderRes(); renderHome(); filter('all'); go('activity'); });
-  function notify(x, time) {
-    banner.innerHTML = '<span class="ai">' + wave + '</span><span class="nb"><span class="nh">DAYLINK PLUS<span>now</span></span><b>New update about Margaret</b><span class="nt">' + x.activity + ' · Mood: ' + x.mood + ' · ' + time + '</span></span>';
-    banner.hidden = false; clearTimeout(bannerT);
-    bannerT = setTimeout(function () { banner.hidden = true; }, 6000);
-  }
-  function refilter() { var c = document.querySelector('#chips .chip[aria-pressed="true"]'); filter(c ? c.dataset.f : 'all'); }
-  document.addEventListener('click', function (e) { if (e.target.closest('[data-res]')) refilter(); });
-  function place(id, x) {
-    if (!x || x.residentId !== 'margaret' && x.residentId !== 'mh' || !KIND.hasOwnProperty(x.activity) || MOODS.indexOf(x.mood) < 0) return;
-    var at = Number(x.at), time = new Date(at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-    var el = document.createElement('div');
-    el.className = 'entry'; el.dataset.cat = KIND[x.activity]; el.dataset.live = '1'; el.dataset.at = at;
-    el.innerHTML = '<time>' + time + '</time><div class="tx"><b>' + x.activity + '</b><span>' + (x.manual ? 'Entered by staff' : 'Bracelet scan') + '</span><i class="mchip m-' + x.mood + '">' + face(x.mood) + x.mood + '</i></div><span class="ic">' + wave + '</span>';
-    var before = [].slice.call(list.children).filter(function (c) { return !c.dataset.live || Number(c.dataset.at) < at; })[0];
-    list.insertBefore(el, before || null); rows[id] = el;
-    return time;
-  }
-  if (!window.firebase) { state.textContent = 'Offline'; return; }
-  firebase.initializeApp({ apiKey: 'AIzaSyAbJ7-9rwNeEv0aFwhjIQDgULHjEpC-gl0', authDomain: 'daylink-cd26b.firebaseapp.com', projectId: 'daylink-cd26b' });
-  var start = new Date(); start.setHours(0, 0, 0, 0);
-  firebase.firestore().collection('entries').where('at', '>=', start.getTime()).onSnapshot({ includeMetadataChanges: true }, function (snap) {
-    state.textContent = snap.metadata.fromCache ? 'Reconnecting…' : 'Live updates on';
-    var changes = snap.docChanges(); if (!changes.length) return;
-    changes.forEach(function (c) {
-      var had = rows[c.doc.id];
-      if (had) { had.remove(); delete rows[c.doc.id]; }
-      if (c.type === 'removed') return;
-      var x = c.doc.data(), time = place(c.doc.id, x);
-      if (time && !had && c.type === 'added' && Number(x.at) > loaded - 60000) notify(x, time);
-    });
-    var times = Object.keys(rows).map(function (k) { return Number(rows[k].dataset.at); });
-    document.getElementById('lastrec').textContent = times.length ? 'Last received today at ' + new Date(Math.max.apply(null, times)).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + ' · Local times' : 'Waiting for new updates · Local times';
-    refilter();
-  }, function (err) { console.warn(err); state.textContent = 'Not connected: ' + err.code; });
+  go(location.hash.slice(1) || 'start', true);
 })();
 </script>
+
+
 
 </body></html>
