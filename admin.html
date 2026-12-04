@@ -237,9 +237,6 @@ dd.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size
   // make sure the low / upset mood rows have a comment
   LOG.forEach(function (e) { if ((e.mood === 'Low' || e.mood === 'Upset') && !e.comment) e.comment = pick(COMMENTS); });
 
-  // sample history: only what would already have happened today
-  LOG = LOG.filter(function (e) { return e.t < NOW; });
-
   var $ = function (id) { return document.getElementById(id); };
   var S = { floor: 'all', q: '', src: 'all', flagOnly: false, lowOnly: false, acts: {}, moods: {}, res: null, sort: 't', dir: -1, sel: null, fresh: null };
 
@@ -268,7 +265,7 @@ dd.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size
     var k = S.sort, d = S.dir;
     return list.slice().sort(function (a, b) {
       var x, y;
-      if (k === 't') { x = a.t * 100 + a.secs; y = b.t * 100 + b.secs; } else if (k === 'res') { x = a.res.name; y = b.res.name; } else if (k === 'act') { x = a.act; y = b.act; } else { x = MOODS.indexOf(a.mood); y = MOODS.indexOf(b.mood); }
+      if (k === 't') { x = (a.live ? 1e6 : 0) + a.t * 100 + a.secs; y = (b.live ? 1e6 : 0) + b.t * 100 + b.secs; } else if (k === 'res') { x = a.res.name; y = b.res.name; } else if (k === 'act') { x = a.act; y = b.act; } else { x = MOODS.indexOf(a.mood); y = MOODS.indexOf(b.mood); }
       return (x < y ? -1 : x > y ? 1 : 0) * d || b.id - a.id;
     });
   }
@@ -391,7 +388,7 @@ dd.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size
     if (!r || ACTS.indexOf(x.activity) < 0 || MOODS.indexOf(x.mood) < 0) return null;
     var d = new Date(Number(x.at));
     if (d.toDateString() !== new Date().toDateString()) return null;
-    return { id: nid++, res: r, t: d.getHours() * 60 + d.getMinutes(), secs: d.getSeconds(), act: x.activity, mood: x.mood, comment: String(x.comment || ''), manual: !!x.manual, staff: ['Care staff', 'Demo', 'H-01'], flag: false, pending: false, tag: 'Linked bracelet' };
+    return { id: nid++, res: r, t: d.getHours() * 60 + d.getMinutes(), secs: d.getSeconds(), act: x.activity, mood: x.mood, comment: String(x.comment || ''), manual: !!x.manual, staff: ['Care staff', 'Demo', 'H-01'], flag: false, pending: false, tag: 'Linked bracelet', live: true };
   }
   if (!window.firebase) { status('Offline'); return; }
   firebase.initializeApp({ apiKey: 'AIzaSyAbJ7-9rwNeEv0aFwhjIQDgULHjEpC-gl0', authDomain: 'daylink-cd26b.firebaseapp.com', projectId: 'daylink-cd26b' });
