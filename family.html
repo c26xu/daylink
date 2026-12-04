@@ -1,0 +1,1113 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Daylink Wireframe</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Daylink Family">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Momo+Trust+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap">
+<style>
+/* Layout: soft grey phone on a pale blue-grey ground; white cards, light-blue selected states. */
+:root {
+  color-scheme: light;
+  --ground: #dce9f6;
+  --paper: #d3e8ff;
+  --paper2: #f7fafe;
+  --card: #ffffff;
+  --ink: #1f2a37;
+  --mute: #6b7787;
+  --line: #d5e1ee;
+  --line2: #c3d3e5;
+  --fill: #e3edf8;
+  --sel: #cbdcee;
+  --selink: #3a5e7e;
+  --accent: #4a7398; --accent2: #6c94b8; --onacc: #ffffff;
+  --icon: #475569;
+  --track: #dde7f2;
+  --w1: #d3e6fb; --w2: #a8d3ff; --w3: #f1f6fc; --glass: rgba(255,255,255,.78); --shadow: 0 6px 20px rgba(74,115,152,.10); --glow: rgba(74,115,152,.30);
+  --font: "Source Serif 4", "Source Serif Pro", Georgia, serif; --head: "Momo Trust Sans", "Source Sans 3", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  background: var(--ground); color: var(--ink); font-family: var(--font); font-size: 14px; line-height: 1.4;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 16px;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+svg.i { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; display: block; }
+
+.stage { height: 100%; display: flex; justify-content: center; align-items: center; gap: 56px; }
+.rail { width: 230px; flex: none; display: none; }
+.rail h1 { font-size: 18px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.01em; }
+.rail p { margin: 0 0 20px; color: var(--mute); font-size: 14px; }
+.rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.rail li button { width: 100%; padding: 9px 12px; border-radius: 10px; border: 0; font-size: 14px; color: var(--mute); display: flex; justify-content: space-between; gap: 8px; }
+.rail li button:hover { background: var(--track); }
+.rail li button[aria-current="true"] { background: var(--sel); color: var(--selink); font-weight: 600; }
+.rail small { display: block; margin-top: 20px; color: var(--mute); font-size: 14px; line-height: 1.5; }
+@media (min-width: 860px) { .rail { display: block; } }
+
+.phone {
+  width: min(402px, 100%); height: min(874px, 100%); background: var(--paper);
+  border: 1px solid var(--line); border-radius: 36px; overflow: hidden; display: flex; flex-direction: column;
+  box-shadow: 0 30px 60px -32px rgba(31, 42, 55, .28);
+  position: relative; flex: none;
+}
+@media (max-width: 520px) {
+  body { padding-inline: 0; padding-block: 0; }
+  .phone { width: 100%; height: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .status { display: none; }
+}
+.status { flex: none; height: 40px; padding: 0 26px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.status .ind { display: flex; gap: 5px; align-items: center; }
+.status .ind span { display: block; background: var(--ink); border-radius: 2px; opacity: .8; }
+.apphead { flex: none; height: 48px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
+.apphead b { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.apphead span { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+.resident { flex: none; width: calc(100% - 32px); margin: 4px 16px 0; height: 64px; padding: 0 16px; display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+.resident .av { width: 38px; height: 38px; border-radius: 50%; background: var(--sel); color: var(--selink); display: grid; place-items: center; font-size: 14px; font-weight: 600; flex: none; }
+.resident .who { flex: 1; min-width: 0; }
+.resident .who b { display: block; font-size: 15px; font-weight: 600; }
+.resident .who span { display: block; font-size: 14px; color: var(--mute); }
+.resident .chev { width: 16px; height: 16px; flex: none; color: var(--icon); }
+
+.scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line2) transparent; }
+.screen { padding: 22px 24px 32px; }
+.screen[hidden] { display: none; }
+h2.t { margin: 0; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.025em; display: flex; align-items: center; gap: 8px; }
+.sub { margin: 4px 0 0; font-size: 14px; color: var(--mute); }
+h3 { margin: 28px 0 12px; font-size: 17px; line-height: 23px; font-weight: 600; letter-spacing: -0.01em; }
+p { margin: 0; }
+.note { font-size: 14px; color: var(--mute); line-height: 1.55; margin-top: 12px; }
+.back { width: 28px; height: 28px; display: grid; place-items: center; margin-left: -4px; flex: none; border-radius: 10px; color: var(--icon); }
+.back:hover { background: var(--track); }
+.back i { width: 20px; height: 20px; display: block; }
+
+.card { border: 1px solid var(--line); border-radius: 18px; padding: 18px; background: var(--card); }
+.card.tint { background: var(--fill); border-color: transparent; }
+.card + .card { margin-top: 12px; }
+.card .lead { font-size: 15.5px; line-height: 1.55; }
+.card hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
+.card.tint hr { border-top-color: var(--sel); }
+.card .meta { font-size: 14px; color: var(--mute); }
+.card .strong { font-size: 14px; font-weight: 600; }
+.row { display: flex; align-items: center; gap: 10px; }
+.row .grow { flex: 1; min-width: 0; }
+.link { width: 100%; display: flex; align-items: center; gap: 12px; }
+.link:hover { border-color: var(--line2); }
+.link b { display: block; font-size: 14.5px; font-weight: 600; }
+.link span.d { display: block; font-size: 14px; color: var(--mute); margin-top: 3px; line-height: 1.45; }
+.link .ci { width: 18px; height: 18px; flex: none; color: var(--icon); }
+.btn { width: 100%; height: 48px; border: 1px solid var(--line2); border-radius: 14px; display: grid; place-items: center; font-weight: 600; font-size: 14px; background: var(--card); text-align: center; }
+.btn:hover { background: var(--fill); }
+.btn.fill { background: var(--sel); border-color: var(--sel); color: var(--selink); }
+.btn.fill:hover { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tile { border: 1px solid var(--line); border-radius: 16px; padding: 14px 12px; background: var(--card); display: block; }
+.tile:hover { border-color: var(--accent); }
+.tile small { display: block; font-size: 14px; color: var(--mute); }
+.tile b { display: block; font-size: 20px; font-weight: 600; margin: 6px 0 8px; letter-spacing: -0.02em; }
+.tile em { font-style: normal; font-size: 14px; color: var(--mute); }
+
+.entry { display: flex; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); align-items: center; }
+.entry:last-child { border-bottom: 0; }
+.entry time { width: 62px; flex: none; font-size: 14px; color: var(--mute); font-variant-numeric: tabular-nums; }
+.entry .tx { flex: 1; min-width: 0; }
+.entry .tx b { display: block; font-size: 15px; font-weight: 600; }
+.entry .tx span { display: block; font-size: 14px; color: var(--mute); margin-top: 2px; }
+.entry .ic { width: 34px; height: 34px; padding: 8px; border-radius: 11px; background: var(--fill); color: var(--selink); flex: none; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { height: 36px; padding: 0 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; font-weight: 500; display: grid; place-items: center; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--sel); border-color: var(--sel); color: var(--selink); font-weight: 600; }
+.dayhead { display: flex; justify-content: space-between; align-items: baseline; margin: 28px 0 4px; }
+.dayhead h3 { margin: 0; }
+.dayhead span { font-size: 14px; color: var(--mute); }
+
+.seg { display: grid; }
+.seg.two { grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: var(--track); border-radius: 14px; }
+.seg.three { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.seg button { height: 38px; display: grid; place-items: center; font-size: 14px; font-weight: 500; text-align: center; color: var(--mute); }
+.seg.two button { border-radius: 10px; }
+.seg.two button:hover { color: var(--ink); }
+.seg.two button[aria-pressed="true"] { background: var(--card); color: var(--selink); font-weight: 600; box-shadow: 0 1px 2px rgba(31, 42, 55, .08); }
+.seg.three button { border: 1px solid var(--line); border-radius: 12px; height: 42px; background: var(--card); color: var(--ink); }
+.seg.three button:hover { border-color: var(--accent); }
+.seg.three button[aria-pressed="true"] { background: var(--sel); border-color: var(--sel); color: var(--selink); font-weight: 600; }
+
+.pat { border: 1px solid var(--line); border-radius: 16px; padding: 14px; background: var(--card); }
+.pat + .pat { margin-top: 10px; }
+.pat .ph { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; }
+.pat .ph span { font-weight: 500; color: var(--mute); font-size: 14px; font-variant-numeric: tabular-nums; }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin: 12px 0 10px; }
+.days i { height: 8px; border-radius: 4px; background: var(--track); }
+.days i.on { background: var(--accent); }
+.pat p { font-size: 14px; color: var(--mute); }
+
+.ph-box { border: 1px dashed var(--line2); border-radius: 18px; padding: 24px 18px; text-align: center; color: var(--mute); font-size: 14px; line-height: 1.55; background: var(--card); }
+
+.todo { display: flex; gap: 12px; padding: 12px 0; align-items: flex-start; width: 100%; }
+.cb { width: 24px; height: 24px; border: 1.5px solid var(--line2); border-radius: 8px; background: var(--card); display: grid; place-items: center; flex: none; }
+.cb svg { width: 15px; height: 15px; opacity: 0; fill: none; stroke: var(--selink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+[aria-checked="true"] > .cb { background: var(--sel); border-color: var(--accent); }
+[aria-checked="true"] > .cb svg { opacity: 1; }
+.todo .cb { width: 22px; height: 22px; margin-top: 1px; border-radius: 7px; }
+.todo b { display: block; font-size: 15px; font-weight: 500; }
+.todo span.d { display: block; font-size: 14px; color: var(--mute); margin-top: 3px; }
+.todo[aria-checked="true"] b { text-decoration: line-through; color: var(--mute); }
+ul.take { margin: 10px 0 0; padding-left: 18px; font-size: 14.5px; line-height: 1.65; }
+
+.prefs { border: 1px solid var(--line); border-radius: 18px; padding: 0 16px; background: var(--card); }
+.pref { width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.pref:last-child { border-bottom: 0; }
+.pref .grow { flex: 1; min-width: 0; }
+.pref b { display: block; font-size: 14px; font-weight: 600; }
+.pref span.d { display: block; font-size: 14px; color: var(--mute); margin-top: 3px; }
+
+
+.moment { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; background: var(--card); }
+.moment + .moment { margin-top: 10px; }
+.moment .mh { display: flex; justify-content: space-between; gap: 12px; font-size: 14.5px; font-weight: 600; }
+.moment .mh span { font-weight: 500; color: var(--mute); font-size: 14px; font-variant-numeric: tabular-nums; }
+.moment p { margin-top: 6px; font-size: 14px; color: var(--mute); }
+
+.sendrow { position: relative; margin-top: 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); height: 48px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sendrow > span.lb { font-size: 14px; }
+.dd { display: flex; align-items: center; gap: 4px; font-weight: 600; font-size: 14px; color: var(--selink); height: 40px; padding: 0 2px 0 8px; border-radius: 10px; }
+.dd:hover { background: var(--fill); }
+.dd .ci { width: 16px; height: 16px; display: block; }
+.ddm { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; min-width: 168px; padding: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 14px 32px -12px rgba(31, 42, 55, .35); display: grid; gap: 2px; }
+.ddm[hidden] { display: none; }
+.ddm button { height: 38px; padding: 0 12px; border-radius: 10px; font-size: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
+.ddm button:hover { background: var(--fill); }
+.ddm button[aria-selected="true"] { background: var(--sel); color: var(--selink); font-weight: 600; }
+.ddm button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+.ovl { position: absolute; inset: 0; z-index: 30; background: linear-gradient(155deg, var(--w1), var(--w2) 55%, var(--w3)); overflow: hidden; }
+.ovl[hidden] { display: none; }
+.ovl .sb { height: 40px; padding: 0 26px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lockclock { text-align: center; margin-top: 30px; }
+.lockclock .dt { font-size: 17px; }
+.lockclock .tm { font-size: 92px; line-height: 1; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.notifs { position: absolute; left: 16px; right: 16px; display: grid; gap: 10px; }
+.notif { display: flex; gap: 12px; padding: 14px 16px 14px 14px; background: var(--glass); border: 1px solid rgba(255, 255, 255, .5); border-radius: 22px; box-shadow: 0 4px 16px rgba(31, 42, 55, .08); width: 100%; text-align: left; align-items: flex-start; }
+.notif:hover { border-color: var(--accent); }
+.notif .ai { width: 40px; height: 40px; border-radius: 10px; background: var(--sel); color: var(--selink); display: grid; place-items: center; flex: none; }
+.notif .ai svg { width: 22px; height: 22px; }
+.notif .nb { flex: 1; min-width: 0; }
+.notif .nh { display: flex; justify-content: space-between; font-size: 14px; color: var(--mute); font-weight: 600; }
+.notif .nh span { font-weight: 400; }
+.notif b { display: block; font-size: 15px; font-weight: 600; margin-top: 2px; }
+.notif .nt { display: block; font-size: 14px; color: var(--ink); opacity: .82; margin-top: 1px; }
+.lockctl { position: absolute; bottom: 76px; width: 52px; height: 52px; border-radius: 50%; background: var(--glass); display: grid; place-items: center; }
+.lockctl svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hbar { position: absolute; bottom: 12px; left: 50%; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: var(--ink); opacity: .85; }
+.exitp { position: absolute; bottom: 118px; left: 50%; transform: translateX(-50%); font-size: 14px; color: var(--mute); padding: 6px 12px; border-radius: 10px; white-space: nowrap; }
+#v-home:not([hidden]) ~ .exitp { display: none; }
+.exitp:hover { background: var(--glass); color: var(--ink); }
+.grid { position: absolute; left: 20px; right: 20px; top: 190px; display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 26px; }
+.app { display: grid; justify-items: center; gap: 6px; font-size: 14px; }
+.app .t { width: 62px; height: 62px; border-radius: 16px; background: var(--glass); border: 1px solid rgba(255, 255, 255, .5); display: grid; place-items: center; position: relative; color: var(--icon); }
+.app .t svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.app.dl .t { background: var(--sel); color: var(--selink); }
+.app .bd { position: absolute; top: -6px; right: -6px; min-width: 22px; height: 22px; border-radius: 11px; background: var(--selink); color: var(--paper); font-size: 14px; font-weight: 700; display: grid; place-items: center; }
+.dock { position: absolute; left: 16px; right: 16px; bottom: 36px; height: 90px; border-radius: 34px; background: var(--glass); display: flex; justify-content: center; align-items: center; gap: 20px; }
+.dock .t { width: 62px; height: 62px; border-radius: 16px; background: var(--card); display: grid; place-items: center; color: var(--icon); }
+.dock .t svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.banner { position: absolute; left: 16px; right: 16px; top: 52px; box-shadow: 0 8px 24px rgba(31, 42, 55, .18); }
+
+.tabs { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px 14px 16px; border-top: 1px solid var(--line); background: var(--card); }
+.tab { height: 52px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 14px; color: var(--mute); text-align: center; }
+.tab i { width: 20px; height: 20px; display: block; }
+.tab:hover { background: var(--fill); }
+.tab[aria-current="page"] { background: var(--sel); color: var(--selink); font-weight: 600; }
+
+.toast { position: absolute; left: 20px; right: 20px; bottom: 100px; background: var(--ink); color: var(--paper); padding: 12px 16px; border-radius: 14px; font-size: 14px; line-height: 1.4; opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .18s, transform .18s; }
+.toast.show { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+
+/* ---- High-fidelity pass (matches Figma page 4) ---- */
+.phone { background: linear-gradient(180deg, var(--paper), var(--paper2)); border-radius: 40px; box-shadow: 0 40px 70px -34px rgba(31,58,92,.35); }
+.card, .moment, .prefs, .sendrow, .pat, .tile, .resident { box-shadow: var(--shadow); border-color: transparent; }
+.card { border-radius: 20px; padding: 20px; }
+.card.tint { box-shadow: none; }
+.card.plan { box-shadow: var(--shadow); }
+.card.plan.on { background: var(--sel); box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
+.moment { border-radius: 18px; display: flex; gap: 12px; align-items: flex-start; }
+.moment .mt { flex: 1; min-width: 0; }
+.badge { width: 38px; height: 38px; border-radius: 12px; background: var(--fill); color: var(--selink); padding: 9px; flex: none; }
+.pill { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; background: var(--sel); color: var(--selink); font-size: 14px; font-weight: 600; letter-spacing: .02em; }
+.pill.plus { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--onacc); }
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo { width: 30px; height: 30px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; padding: 6px; box-shadow: 0 4px 12px var(--glow); }
+.apphead .logo { color: #fff; letter-spacing: 0; text-transform: none; }
+.apphead .pill { text-transform: none; letter-spacing: .01em; color: var(--selink); font-size: 14px; }
+.resident { height: 70px; border-radius: 20px; }
+.resident .av, .rescard .av { background: linear-gradient(135deg, var(--sel), var(--fill)); }
+.btn { height: 52px; border-radius: 16px; }
+.btn.fill { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--onacc); border: 0; box-shadow: 0 8px 20px var(--glow); }
+.btn.fill:hover { background: linear-gradient(135deg, var(--accent), var(--accent2)); filter: brightness(1.06); color: var(--onacc); }
+.chip { border-radius: 14px; border-color: transparent; box-shadow: var(--shadow); }
+.chip[aria-pressed="true"], .seg.three button[aria-pressed="true"] { background: var(--accent); color: var(--onacc); border-color: var(--accent); }
+.seg.two button[aria-pressed="true"] { color: var(--selink); }
+.entry .ic { width: 40px; height: 40px; padding: 10px; border-radius: 50%; background: var(--sel); }
+.tabs { margin: 0 12px 12px; border: 0; border-radius: 26px; background: var(--card); box-shadow: 0 10px 30px rgba(31,58,92,.12); padding: 8px; }
+.tab { border-radius: 20px; height: 56px; }
+.tab[aria-current="page"] { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--onacc); box-shadow: 0 6px 16px var(--glow); }
+.tab:hover:not([aria-current="page"]) { background: var(--fill); }
+.cb { border-radius: 8px; }
+[aria-checked="true"] > .cb { background: var(--accent); border-color: var(--accent); }
+[aria-checked="true"] > .cb svg { stroke: var(--onacc); }
+.ddm button[aria-selected="true"] { background: var(--accent); color: var(--onacc); }
+.stat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.stat div { background: var(--fill); border-radius: 14px; padding: 10px 6px; text-align: center; }
+.stat b { display: block; font-size: 20px; font-weight: 600; color: var(--selink); }
+.stat span { font-size: 14px; color: var(--mute); }
+.hero { background: linear-gradient(160deg, var(--fill), var(--card) 70%); }
+.rescard { width: 100%; display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 20px; background: var(--card); box-shadow: var(--shadow); }
+.rescard + .rescard { margin-top: 12px; }
+.rescard:hover { box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
+.rescard.cur { background: var(--accent); color: var(--onacc); }
+.rescard.cur .meta, .rescard.cur .d { color: rgba(255,255,255,.85); }
+.rescard .av { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; flex: none; color: var(--selink); }
+.rescard.cur .av { background: rgba(255,255,255,.22); color: #fff; }
+.rescard .tx { flex: 1; min-width: 0; }
+.rescard .tx b { display: block; font-size: 16px; font-weight: 600; }
+.rescard .tx span { display: block; font-size: 14px; color: var(--mute); }
+.rescard.cur .tx span { color: rgba(255,255,255,.85); }
+.rescard .ci { width: 18px; height: 18px; flex: none; }
+.ptag { font-size: 14px; color: var(--mute); }
+
+/* notification screens, high-fi */
+.ovl { background: radial-gradient(120% 60% at 15% 0%, #f4e9dc 0%, transparent 60%), radial-gradient(100% 60% at 100% 30%, #cfe2f6 0%, transparent 65%), linear-gradient(170deg, #dbe8f7, #b9d3ee 55%, #e4ecf5); }
+.lockclock .dt { font-size: 18px; font-weight: 500; color: #3a5e7e; }
+.lockclock .tm { color: #2f4c68; font-weight: 500; text-shadow: 0 2px 20px rgba(255,255,255,.6); }
+.notif { background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4); border: 1px solid rgba(255,255,255,.7); border-radius: 24px; padding: 14px 16px 14px 14px; box-shadow: 0 12px 32px rgba(31,58,92,.16); }
+.notif:hover { border-color: #fff; box-shadow: 0 0 0 2px var(--accent), 0 12px 32px rgba(31,58,92,.16); }
+.notif .ai { width: 44px; height: 44px; border-radius: 13px; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; box-shadow: 0 6px 14px var(--glow); }
+.notif .nh { color: #4a6580; letter-spacing: .04em; font-size: 14px; }
+.notif b { color: #1f2a37; font-size: 16px; margin-top: 3px; }
+.notif .nt { color: #2f4054; opacity: 1; line-height: 1.45; margin-top: 2px; }
+.banner { width: auto; right: 16px; left: 16px; }
+.lockctl { background: rgba(255,255,255,.6); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #2f4c68; box-shadow: 0 6px 18px rgba(31,58,92,.12); }
+.lockctl svg { stroke: #2f4c68; }
+.exitp { bottom: 150px; background: rgba(255,255,255,.6); color: #3a5e7e; font-weight: 600; border-radius: 16px; padding: 8px 16px; }
+.exitp:hover { background: #fff; color: #3a5e7e; }
+.app .t, .dock .t { background: rgba(255,255,255,.7); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.75); box-shadow: 0 6px 16px rgba(31,58,92,.1); color: #3a5470; }
+.app.dl .t { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; border-color: transparent; box-shadow: 0 8px 20px var(--glow); }
+.app .bd { background: #d9534f; color: #fff; border: 2px solid #fff; }
+.app { color: #2f4c68; }
+.dock { background: rgba(255,255,255,.5); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,.7); }
+.ovl .sb { color: #2f4c68; }
+.hbar { background: #2f4c68; }
+
+.hback { width: 32px; height: 32px; border-radius: 12px; display: grid; place-items: center; color: var(--icon); padding: 4px; margin-left: -6px; }
+.hback[hidden] { display: none; }
+.hback:hover { background: var(--track); }
+.me { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--sel), var(--fill)); color: var(--selink); padding: 9px; box-shadow: var(--shadow); }
+.me:hover { box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
+.me[aria-current="true"] { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--onacc); }
+.bigav { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 20px; flex: none; box-shadow: 0 8px 20px var(--glow); }
+.hgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.htile { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 16px; border-radius: 20px; background: var(--card); box-shadow: var(--shadow); min-width: 0; }
+.htile:hover { box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
+.htile .badge { margin-bottom: 8px; }
+.htile b { font-size: 15.5px; font-weight: 600; }
+.htile .d { font-size: 14px; color: var(--mute); line-height: 1.4; }
+.htile .pill { margin-top: 6px; }
+.card + .link, .link + .link { margin-top: 12px; }
+.scroll { padding-bottom: 12px; }
+.resident[hidden] { display: none; }
+
+.resident .chev { transition: transform .15s; }
+.resident[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.resmenu { position: absolute; z-index: 25; left: 16px; right: 16px; top: 176px; padding: 8px; background: var(--card); border-radius: 20px; box-shadow: 0 18px 44px rgba(31,58,92,.22); display: grid; gap: 2px; }
+.resmenu[hidden] { display: none; }
+.resmenu button { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; width: 100%; }
+.resmenu button:hover { background: var(--fill); }
+.resmenu button[aria-selected="true"] { background: var(--sel); }
+.resmenu .av { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--sel), var(--fill)); color: var(--selink); display: grid; place-items: center; font-weight: 600; flex: none; }
+.resmenu .tx { flex: 1; min-width: 0; }
+.resmenu .tx b { display: block; font-size: 15px; font-weight: 600; }
+.resmenu .tx span { display: block; font-size: 14px; color: var(--mute); }
+.resmenu .ck { width: 20px; height: 20px; color: var(--accent); flex: none; }
+
+.stack { display: grid; gap: 14px; margin-top: 20px; }
+.stack .btn { margin-top: 0; }
+.linkbtn { width: 100%; text-align: center; padding: 10px; font-weight: 600; font-size: 14.5px; color: var(--selink); border-radius: 12px; }
+.linkbtn:hover { background: var(--fill); }
+.art { padding: 16px; }
+.band { height: 150px; border-radius: 18px; background: linear-gradient(135deg, var(--fill), var(--sel)); position: relative; overflow: hidden; }
+.band::before { content: ""; position: absolute; left: 50%; top: 50%; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 50%; border: 18px solid var(--accent); box-shadow: 0 10px 24px var(--glow); }
+.band .tag { position: absolute; left: 50%; top: 14px; margin-left: -26px; width: 52px; height: 32px; border-radius: 12px; background: var(--card); color: var(--accent); padding: 5px 15px; box-shadow: 0 4px 12px rgba(31,58,92,.18); }
+.band .snap { position: absolute; left: 50%; bottom: 14px; margin-left: -7px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+.stepr { display: flex; gap: 14px; align-items: flex-start; }
+.stepr b { display: block; font-size: 15px; font-weight: 600; }
+.stepr .d { display: block; font-size: 14px; color: var(--mute); margin-top: 2px; line-height: 1.45; }
+.num { width: 32px; height: 32px; border-radius: 50%; background: var(--fill); color: var(--selink); display: grid; place-items: center; font-weight: 600; font-size: 14px; flex: none; }
+.tiprow { display: flex; gap: 12px; align-items: flex-start; }
+.tiprow + .tiprow { margin-top: 0; }
+.tiprow b { display: block; font-size: 15px; font-weight: 600; }
+.tiprow .d { display: block; font-size: 14px; color: var(--mute); margin-top: 2px; line-height: 1.45; }
+.permc { display: grid; justify-items: center; text-align: center; gap: 14px; padding: 24px 22px; }
+.permc b { font-size: 17px; }
+.btmark { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; padding: 16px; box-shadow: 0 8px 22px var(--glow); display: block; position: relative; z-index: 1; }
+.radar { position: relative; height: 210px; border-radius: 20px; background: linear-gradient(135deg, var(--fill), var(--sel)); display: grid; place-items: center; overflow: hidden; }
+.radar i { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 2px solid var(--accent); opacity: .3; transform: translate(-50%, -50%); animation: rad 3s ease-out infinite; }
+.radar i:nth-child(1) { width: 98px; height: 98px; } .radar i:nth-child(2) { width: 140px; height: 140px; animation-delay: .8s; } .radar i:nth-child(3) { width: 190px; height: 190px; animation-delay: 1.6s; }
+@keyframes rad { 0% { opacity: .5; } 100% { opacity: .1; } }
+@media (prefers-reduced-motion: reduce) { .radar i { animation: none; } }
+.dev { width: 100%; display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 20px; background: var(--card); box-shadow: var(--shadow); }
+.dev[aria-checked="true"] { box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
+.dev .tx { flex: 1; min-width: 0; } .dev .tx b { display: block; font-size: 15px; font-weight: 600; } .dev .tx span { display: block; font-size: 14px; color: var(--mute); }
+.dev .ck { width: 20px; height: 20px; color: var(--accent); opacity: 0; } .dev[aria-checked="true"] .ck { opacity: 1; }
+.kv { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 5px 0; font-size: 14px; color: var(--mute); }
+.kv b { color: var(--ink); font-size: 15px; font-weight: 600; }
+.selrow { display: flex; justify-content: space-between; align-items: center; padding: 6px 18px; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); font-size: 15px; }
+.selrow select { font: inherit; font-weight: 600; color: var(--selink); background: transparent; border: 0; padding: 12px 0 12px 12px; cursor: pointer; }
+.okmark { width: 96px; height: 96px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; padding: 24px; margin: 0 auto; box-shadow: 0 10px 28px var(--glow); }
+
+/* Brand pass: Momo Trust Sans headers, Source Serif body; palette CBDCEE / A8D3FF / 4A7398 / E0EBE0 */
+:root { --light:#cbdcee; --mid:#a8d3ff; --dark:#4a7398; --hl:#e0ebe0; }
+body { background-image: linear-gradient(180deg,#a8d3ff 0%,#dbeaf9 38%,#ffffff 100%); background-attachment: fixed; }
+b, strong, h1, h2, h3, .btn, .pill, .chip, .tab, .seg button, .pbtn, .big, .linkbtn, .num, .av, .dd, .undo, .u, .strong, .clock, .tm, .sec, .label, .ph, .mh, .stat b, .tile b, .opt b, .okmark { font-family: var(--head); }
+.apphead .logo + b, .brand b { font-family: var(--font); font-weight: 600; }
+.pill.ok, .ok .pill, .okpill, .badge.ok { background: var(--hl); color: #3f6a4a; }
+.logo { background: #1b1d24 !important; box-shadow: 0 4px 12px rgba(27,29,36,.25) !important; padding: 5px !important; }
+.logo svg { width:100%; height:100%; display:block; }
+@media (max-width: 520px) { .phone { width: 100%; height: 100%; border: 0; border-radius: 0; box-shadow: none; } }
+
+.fsbtn{display:none;position:fixed;z-index:25;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.85);color:#3a5e7e;border:1px solid rgba(74,115,152,.25);box-shadow:0 4px 12px rgba(31,42,55,.18);place-items:center;padding:0}
+.fsbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fsbtn.on{display:grid}
+html,body{height:100dvh}
+
+/* Mood */
+.mchip { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px 0 6px; border-radius: 13px; font-family: var(--head); font-style: normal; font-size: 13px; font-weight: 600; margin-top: 6px; }
+.mchip svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.entry .tx i.mchip { display: inline-flex; }
+.m-Happy { background: #e0ebe0; color: #35623f; }
+.m-Calm { background: #cbdcee; color: #3a5e7e; }
+.m-Okay { background: #e8edf3; color: #4a5a6c; }
+.m-Low { background: #f1e8da; color: #7a5a22; }
+.m-Upset { background: #f4dcd8; color: #8a3a32; }
+.mweek { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.md7 { display: grid; justify-items: center; gap: 6px; }
+.md7 small { font-size: 13px; color: var(--mute); }
+.mf { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; }
+.mf svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.mleg { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.mleg .mchip { margin-top: 0; }
+
+.mlab { margin: 18px 0 4px; font-family: var(--head); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+.when { display: grid; gap: 14px; margin-top: 16px; }
+.wrow { display: grid; gap: 7px; }
+.wl { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.wl b { font-family: var(--head); font-size: 14.5px; font-weight: 600; }
+.wl span { color: var(--mute); font-size: 14px; font-variant-numeric: tabular-nums; }
+.wbar { height: 12px; border-radius: 6px; background: var(--fill); overflow: hidden; }
+.wbar i { display: block; height: 100%; border-radius: 6px; background: var(--accent); }
+.wbar i.soft { background: var(--mid); }
+
+.mhead { margin: 0; font-size: 16px; line-height: 1.5; }
+.mh4 { margin: 18px 0 8px; font-family: var(--head); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); font-weight: 600; }
+.mchart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.mchart .gl { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
+.mchart .ef { fill: none; stroke: var(--mute); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.mchart .ar { fill: var(--sel); opacity: .55; }
+.mchart .ln { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.mchart .dt { fill: #fff; stroke: var(--accent); stroke-width: 2.2; }
+.mchart .dt.hi { fill: #7fb98a; stroke: #35623f; }
+.mchart .dt.lo { fill: #f1e8da; stroke: #7a5a22; }
+.mchart .dl { font-family: var(--font); font-size: 12px; fill: var(--mute); }
+.mkey { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 6px; font-size: 14px; color: var(--mute); }
+.mkey .k { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; border: 2px solid var(--accent); vertical-align: -1px; }
+.mkey .k.hi { background: #7fb98a; border-color: #35623f; }
+.mkey .k.lo { background: #f1e8da; border-color: #7a5a22; }
+.hlist { display: grid; gap: 12px; }
+.hrow { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) auto; gap: 10px 12px; align-items: center; }
+.hrow .hl b { display: block; font-family: var(--head); font-size: 14.5px; font-weight: 600; }
+.hrow .hl span { color: var(--mute); font-size: 14px; }
+.hrow .hb { height: 10px; border-radius: 5px; background: var(--fill); overflow: hidden; }
+.hrow .hb i { display: block; height: 100%; border-radius: 5px; background: var(--accent2); }
+.hrow.top .hb i { background: #7fb98a; }
+.hrow .hs { font-family: var(--head); font-size: 13.5px; font-weight: 600; color: var(--selink); min-width: 52px; text-align: right; }
+.hrow em { grid-column: 1 / -1; justify-self: start; font-style: normal; font-family: var(--head); font-size: 12.5px; font-weight: 600; background: var(--hl); color: #35623f; border-radius: 10px; padding: 2px 9px; margin-top: -6px; }
+
+.hrow { grid-template-columns: minmax(0, 1fr) auto; }
+.hrow .hb2 { grid-column: 1 / -1; grid-row: 2; display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--fill); gap: 2px; }
+.hrow .hb2 i { display: block; height: 100%; }
+.hrow .hs { grid-column: 2; grid-row: 1; }
+.hrow .ht { grid-column: 1 / -1; grid-row: 3; font-size: 13.5px; color: var(--mute); }
+.hrow .hl b { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.hrow .hl b em { margin: 0; grid-column: auto; }
+</style>
+
+<div class="stage">
+  <aside class="rail" aria-label="Screens">
+    <h1>Daylink wireframe</h1>
+    <p>Concept for caregivers of a long-term care resident. Sample data.</p>
+    <ol id="rail">
+      <li><button data-go="start">Home <span>1</span></button></li>
+      <li><button data-go="summaries">Weekly summary <span>2</span></button></li>
+      <li><button data-go="activity">Live activity (Plus) <span>3</span></button></li>
+      <li><button data-go="profile">Profile <span>4</span></button></li>
+      <li><button data-go="updates">Update preferences <span>5</span></button></li>
+      <li><button data-go="plans">Daylink plans <span>6</span></button></li>
+      <li><button data-go="residents">Residents <span>7</span></button></li>
+      <li><button data-go="guide">Missing-update guide <span>8</span></button></li>
+      <li><button data-go="setup">Bracelet set-up <span>9</span></button></li>
+      <li><button data-go="lock">Lock screen alert <span>10</span></button></li>
+      <li><button data-go="home">Home screen banner <span>11</span></button></li>
+    </ol>
+    <small>Start on Home, then tap into each tile. Update preferences live under your profile in the top corner. Use filters, cards, checkboxes and dropdowns in the phone. Items 10 and 11 show how an alert reaches the caregiver’s phone. Live activity needs Daylink Plus: start it from Daylink plans.</small>
+  </aside>
+
+  <div class="phone" id="phone">
+    <div class="status" aria-hidden="true">
+      <span>2:30</span>
+      <div class="ind"><span style="width:16px;height:9px"></span><span style="width:14px;height:9px;border-radius:5px"></span><span style="width:22px;height:10px;border-radius:3px"></span></div>
+    </div>
+    <div class="apphead"><div class="brand"><button class="hback" id="hback" aria-label="Back" hidden><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><span class="logo"><svg viewBox="64 44 340 280" aria-hidden="true"><circle cx="181" cy="88" r="30" fill="#9dbeff"/><path d="M218 143H145A52 52 0 0 0 145 247H288" fill="none" stroke="#9dbeff" stroke-width="30" stroke-linecap="round"/><circle cx="277" cy="128" r="30" fill="#4a6697"/><path d="M178 192H320A52 52 0 0 1 320 296H252" fill="none" stroke="#4a6697" stroke-width="30" stroke-linecap="round"/></svg></span><b>Daylink</b></div><button class="me" data-go="profile" id="me" aria-label="Your profile and settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button></div>
+    <button class="resident" id="resbar" aria-label="Switch resident" aria-haspopup="listbox" aria-expanded="false">
+      <span class="av" id="r-av">MH</span>
+      <span class="who"><b id="r-name">Margaret Hayes</b><span>Maple Grove · Long-term care</span></span>
+      <span class="chev"><svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+    </button>
+    <div class="resmenu" id="resmenu" role="listbox" hidden></div>
+
+    <div class="scroll" id="scroll">
+
+      <!-- 2 ACTIVITY -->
+      <section class="screen" id="s-activity" data-screen="activity" hidden>
+        <h2 class="t">Activity</h2>
+        <p class="sub" style="display:flex;align-items:center;gap:8px;margin-top:8px"><span class="pill plus">PLUS</span> <span id="livestate">Connecting…</span></p>
+        <div class="chips" id="chips" style="margin-top:14px">
+          <button class="chip" data-f="all" aria-pressed="true">All</button>
+          <button class="chip" data-f="meals" aria-pressed="false">Meals</button>
+          <button class="chip" data-f="medication" aria-pressed="false">Medication</button>
+          <button class="chip" data-f="events" aria-pressed="false">Events</button>
+          <button class="chip" data-f="leaving" aria-pressed="false">Leaving / returning</button>
+        </div>
+        <div class="card tint" style="margin-top:20px">
+          <p class="strong" style="font-size: 14px">Source: <span class="rn">Margaret</span>’s bracelet + facility scanners</p>
+          <p class="meta" style="margin-top:6px;font-size: 14px;line-height:1.5">A scan records a time and place, plus the mood staff noticed. It does not confirm care was provided, a dose was taken, or an activity was completed.</p>
+        </div>
+        <div id="today-block">
+          <div class="dayhead"><h3 id="todayhead">Today</h3><span id="count">Newest first · 6 scans</span></div>
+          <div id="list">
+            <div class="entry" data-cat="events"><time>2:10 PM</time><div class="tx"><b>Music group</b><span>Bracelet scan · Music room</span><i class="mchip" data-m="0"></i></div><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span></div>
+            <div class="entry" data-cat="meals"><time>12:15 PM</time><div class="tx"><b>Lunch</b><span>Bracelet scan · Dining room</span><i class="mchip" data-m="1"></i></div><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span></div>
+            <div class="entry" data-cat="leaving"><time>10:45 AM</time><div class="tx"><b>Returned to Maple Grove</b><span>Bracelet scan · Main entrance</span><i class="mchip" data-m="2"></i></div><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></span></div>
+            <div class="entry" data-cat="leaving"><time>9:00 AM</time><div class="tx"><b>Left Maple Grove</b><span>Bracelet scan · Main entrance</span><i class="mchip" data-m="3"></i></div><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></span></div>
+            <div class="entry" data-cat="medication"><time>8:30 AM</time><div class="tx"><b>Medication time</b><span>Bracelet scan · Care station</span><i class="mchip" data-m="4"></i></div><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg></span></div>
+            <div class="entry" data-cat="meals"><time>8:00 AM</time><div class="tx"><b>Breakfast</b><span>Bracelet scan · Dining room</span><i class="mchip" data-m="5"></i></div><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span></div>
+          </div>
+        </div>
+        <p class="note" style="margin-top:18px"><span id="lastrec">Waiting for new updates · Local times</span></p>
+      </section>
+
+      <!-- 1 HOME -->
+      <section class="screen" id="s-start" data-screen="start">
+        <p class="sub" style="margin:0">Wednesday, October 14</p>
+        <h2 class="t" id="hm-hello" style="margin-top:2px">Good afternoon</h2>
+        <div class="card hero" style="margin-top:18px">
+          <div class="row" style="justify-content:space-between"><span class="pill">THIS WEEK</span><span class="meta" style="font-size:14px">Oct 8–14</span></div>
+          <p class="lead" id="hm-lead" style="margin-top:12px"></p>
+          <button class="btn fill" data-go="summaries" style="margin-top:16px">Read the weekly summary</button>
+          <p class="meta" id="hm-next" style="margin-top:12px;text-align:center"></p>
+        </div>
+        <div class="card hero" style="margin-top:12px">
+          <div class="row" style="justify-content:space-between"><span class="pill">MOOD UPDATE</span><span class="meta" style="font-size:14px">Oct 8–14</span></div>
+          <p class="lead" id="hm-mood" style="margin-top:12px"></p>
+          <button class="btn fill" data-go="mood" style="margin-top:16px">See the mood update</button>
+        </div>
+        <h3 style="margin-top:24px">Explore</h3>
+        <div class="hgrid">
+          <button class="htile" data-go="activity" id="t-act"><span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M3 5h.01M3 12h.01M3 19h.01M8 5h13M8 12h13M8 19h13"/></svg></span><b>Live activity</b><span class="d" id="t-act-d"></span></button>
+          <button class="htile" data-go="plans"><span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7ZM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7Z"/></svg></span><b>Daylink plans</b><span class="d" id="t-plan-d"></span></button>
+        </div>
+        <button class="card tint link" data-go="guide" style="margin-top:12px;display:flex">
+          <span class="badge" style="background:var(--card)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3 M12 17h.01"/></svg></span>
+          <span style="flex:1"><b>When an update is missing</b><span class="d">A short guide · 2 min read</span></span>
+          <span class="ci"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span>
+        </button>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="screen" id="s-profile" data-screen="profile" hidden>
+        <div class="row" style="gap:14px">
+          <span class="bigav"><svg class="i" viewBox="0 0 24 24" style="width:30px;height:30px"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+          <div><h2 class="t" style="font-size:24px;line-height:30px">Your profile</h2><p class="sub" id="pf-sub" style="margin-top:2px">Caregiver for Margaret Hayes</p></div>
+        </div>
+        <h3 style="margin-top:26px">Settings</h3>
+        <button class="card link" data-go="updates" style="display:flex"><span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg></span><span style="flex:1"><b>Update preferences</b><span class="d">What your summary covers and when it arrives</span></span><span class="ci"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span></button>
+        <button class="card link" data-go="plans" style="display:flex"><span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7"/></svg></span><span style="flex:1"><b>Daylink plan</b><span class="d" id="pf-plan"></span></span><span class="ci"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span></button>
+        <button class="card link" data-go="residents" style="display:flex"><span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></svg></span><span style="flex:1"><b>Residents</b><span class="d">Margaret, Harold and Ines</span></span><span class="ci"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span></button>
+        <button class="card link" data-go="setup" style="display:flex"><span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg></span><span style="flex:1"><b>Connect a bracelet</b><span class="d">Add another resident by Bluetooth</span></span><span class="ci"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span></button>
+        <button class="card link" data-go="lock" style="display:flex"><span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><span style="flex:1"><b>Preview your weekly alert</b><span class="d">See how it appears on your lock screen</span></span><span class="ci"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span></button>
+        <p class="note" style="margin-top:18px">Preferences apply only to your notifications. Other caregivers’ choices stay the same.</p>
+      </section>
+
+      <!-- 3 SUMMARIES -->
+      <section class="screen" id="s-summaries" data-screen="summaries" hidden>
+        <h2 class="t">Summaries</h2>
+        <p class="sub" id="sm-sub">How <span class="rn">Margaret</span> is doing this week</p>
+        <div id="weekly" style="margin-top:20px">
+          <div class="card hero">
+            <div class="row" style="justify-content:space-between"><span class="pill">WEEKLY SUMMARY</span><span class="meta" style="font-size:14px">Oct 8–14</span></div>
+            <p class="lead" id="sm-lead" style="margin-top:14px"></p>
+            <div class="stat" id="sm-stat"></div>
+            <p class="meta" style="margin-top:14px">Written by AI from this week’s bracelet scans.</p>
+          </div>
+          <h3 style="margin-top:24px">What this week looked like</h3>
+          <div id="sm-moments"></div>
+          <p class="note">This summary describes bracelet scans, not health or care quality. For care questions, contact Maple Grove.</p>
+        </div>
+        <button class="card tint link" data-go="plans" style="margin-top:18px;display:flex">
+          <span class="badge" style="background:var(--card)"><svg class="i" viewBox="0 0 24 24"><path d="M5 8a6 6 0 0 1 0 8M9 5a11 11 0 0 1 0 14"/><circle cx="17" cy="12" r="2"/></svg></span>
+          <span style="flex:1"><b>Want live updates?</b><span class="d">Daylink Plus · from $6.99/month</span></span>
+          <span class="ci"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span>
+        </button>
+        <button class="card tint link" data-go="guide" style="margin-top:12px;display:flex">
+          <span class="badge" style="background:var(--card)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span>
+          <span style="flex:1"><b>When an update is missing</b><span class="d">A short guide to scans, timing and checking in · 2 min read</span></span>
+          <span class="ci"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span>
+        </button>
+      </section>
+
+      <section class="screen" id="s-mood" data-screen="mood" hidden>
+        <h2 class="t">Mood update</h2>
+        <p class="sub">Oct 8–14 · How <span class="rn">Margaret</span> was feeling</p>
+        <div class="card" id="sm-mood" style="margin-top:20px"></div>
+      </section>
+
+      <!-- RESIDENTS -->
+      <section class="screen" id="s-residents" data-screen="residents" hidden>
+        <h2 class="t">Residents</h2>
+        <p class="sub">Choose whose weekly summary to open</p>
+        <div id="reslist" style="margin-top:20px"></div>
+        <button class="card tint link" data-go="setup" style="margin-top:12px;display:flex"><span class="badge" style="background:var(--card)"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span style="flex:1"><b>Add a resident</b><span class="d">Connect another bracelet</span></span><span class="ci"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span></button>
+        <p class="note" style="margin-top:18px">You only see residents who have invited you as a caregiver.</p>
+      </section>
+
+
+      <section class="screen" id="s-setup" data-screen="setup" hidden>
+        <h2 class="t">Connect a bracelet</h2>
+        <p class="sub" style="margin-top:6px;line-height:1.5">Pair your phone with the bracelet your family member wears, so you can follow their weekly summary.</p>
+        <div class="stack"><div class="card hero art"><div class="band"><span class="tag"><svg class="i" viewBox="0 0 24 24"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg></span><span class="snap"></span></div></div><div class="card" style="display:grid;gap:18px"><div class="stepr"><span class="num">1</span><span><b>Turn on Bluetooth</b><span class="d">Daylink only uses it to find the bracelet nearby.</span></span></div><div class="stepr"><span class="num">2</span><span><b>Hold your phone close</b><span class="d">Stay within about a metre of the bracelet.</span></span></div><div class="stepr"><span class="num">3</span><span><b>Confirm who it belongs to</b><span class="d">Maple Grove checks that you are a family caregiver.</span></span></div></div><button class="btn fill" data-go="btperm">Get started</button><button class="linkbtn" data-go="bthelp">Having trouble pairing?</button></div>
+      </section>
+      <section class="screen" id="s-btperm" data-screen="btperm" hidden>
+        <h2 class="t">Allow Bluetooth</h2>
+        <p class="sub" style="margin-top:6px;line-height:1.5">Daylink needs it to find the bracelet.</p>
+        <div class="stack"><div class="card permc"><span class="btmark"><svg class="i" viewBox="0 0 24 24"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg></span><b>“Daylink” would like to use Bluetooth</b><p class="meta">It is used only to pair with your family member’s bracelet. Daylink does not track your location.</p></div><button class="btn fill" data-go="btfind">Allow Bluetooth</button><button class="btn" id="btnotnow">Not now</button></div>
+      </section>
+      <section class="screen" id="s-btfind" data-screen="btfind" hidden>
+        <h2 class="t">Finding your bracelet</h2>
+        <p class="sub" style="margin-top:6px;line-height:1.5">Hold your phone close to the bracelet.</p>
+        <div class="stack"><div class="radar"><i></i><i></i><i></i><span class="btmark"><svg class="i" viewBox="0 0 24 24"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg></span></div><h3 style="margin:4px 0 0">Found nearby</h3><div id="devs" style="display:grid;gap:10px"></div><button class="btn fill" id="btconnect">Connect to DL-48217F</button><button class="linkbtn" data-go="bthelp">I can’t see my bracelet</button></div>
+      </section>
+      <section class="screen" id="s-bthelp" data-screen="bthelp" hidden>
+        <h2 class="t">Trouble pairing?</h2>
+        <p class="sub" style="margin-top:6px;line-height:1.5">Try these in order.</p>
+        <div class="stack"><div class="card hero art"><div class="band"><span class="tag"><svg class="i" viewBox="0 0 24 24"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg></span><span class="snap"></span></div></div><div class="card tiprow"><span class="badge"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg></span><span><b>Check Bluetooth</b><span class="d">Make sure Bluetooth is on in your phone settings and allowed for Daylink.</span></span></div><div class="card tiprow"><span class="badge"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><span><b>Move closer</b><span class="d">Hold your phone within about a metre of the bracelet, next to the clasp.</span></span></div><div class="card tiprow"><span class="badge"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><span><b>Still nothing?</b><span class="d">Ask the front desk at Maple Grove to check the bracelet is linked to your resident.</span></span></div><button class="btn fill" id="bttry">Try again</button></div>
+      </section>
+      <section class="screen" id="s-btconfirm" data-screen="btconfirm" hidden>
+        <h2 class="t">Is this your resident?</h2>
+        <p class="sub" style="margin-top:6px;line-height:1.5">Paired by Bluetooth. Check the details before you connect.</p>
+        <div class="stack"><div class="card"><div class="row" style="gap:14px"><span class="bigav" style="width:56px;height:56px;font-size:18px">MH</span><div><b style="font-size:18px">Margaret Hayes</b><div class="meta">Maple Grove · Long-term care</div></div></div><hr><div class="kv"><span>Bracelet</span><b id="confid">DL-48217F</b></div><div class="kv"><span>Status</span><span class="pill">CONFIRMED BY MAPLE GROVE</span></div><div class="kv"><span>Connection</span><b id="confsig">Bluetooth · Strong signal</b></div></div><div class="card tint" style="display:flex;gap:12px;align-items:flex-start"><span class="badge" style="background:var(--card)"><svg class="i" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><p class="meta" style="line-height:1.5">You will see weekly summaries made from Margaret’s bracelet scans. Maple Grove and Margaret’s family can remove your access at any time.</p></div><button class="btn fill" data-go="btday">Yes, this is Margaret</button><button class="btn" data-go="btfind">That’s not right</button></div>
+      </section>
+      <section class="screen" id="s-btday" data-screen="btday" hidden>
+        <h2 class="t">Pick your summary day</h2>
+        <p class="sub" style="margin-top:6px;line-height:1.5">Your weekly summary is free. Pick when it arrives.</p>
+        <div class="stack"><label class="selrow">Send weekly on<select id="selday"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option selected>Sunday</option></select></label><label class="selrow">At<select id="seltime"><option>7:00 AM</option><option>12:00 PM</option><option selected>6:00 PM</option><option>9:00 PM</option></select></label><div class="card tint" style="display:flex;gap:12px;align-items:flex-start"><span class="badge" style="background:var(--card)"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><p class="meta" style="line-height:1.5">One short AI summary a week about how Margaret is doing. You can change this anytime from your profile.</p></div><button class="btn fill" id="btfinish">Finish set-up</button></div>
+      </section>
+      <section class="screen" id="s-btdone" data-screen="btdone" hidden>
+        <h2 class="t">You’re connected</h2>
+        <p class="sub" style="margin-top:6px;line-height:1.5">Margaret’s bracelet is linked to your account.</p>
+        <div class="stack"><span class="okmark"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><div class="card" style="display:grid;gap:18px"><b style="font-size:17px">What happens next</b><div class="stepr"><span class="num">1</span><span><b>Staff scan the bracelet</b><span class="d">At meals, medication time and activities.</span></span></div><div class="stepr"><span class="num">2</span><span><b>Daylink writes a summary</b><span class="d">Once a week, from those scans.</span></span></div><div class="stepr"><span class="num">3</span><span><b>It arrives <span id="doneday">Sunday at 6:00 PM</span></b><span class="d">Your first summary is on its way.</span></span></div></div><button class="btn fill" data-go="start">Go to Home</button><button class="btn" data-go="setup">Connect another bracelet</button></div>
+      </section>
+
+      <!-- GUIDE -->
+      <section class="screen" id="s-guide" data-screen="guide" hidden>
+        <button class="back" data-go="summaries" aria-label="Back to summaries"><i><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></i></button>
+        <h2 class="t" style="margin-top:8px">When an update is missing</h2>
+        <p class="sub">2 min read</p>
+        <div class="card" style="margin-top:18px"><b>A scan is a moment, not the whole day</b><p class="meta" style="margin-top:8px;line-height:1.55">The bracelet records a time and place when staff or a scanner reads it. Not every meal or activity is scanned, so a quiet stretch usually means nobody scanned, not that something is wrong.</p></div>
+        <div class="card" style="margin-top:12px"><b>Timing can lag</b><p class="meta" style="margin-top:8px;line-height:1.55">Scans can reach Daylink a little later if the facility network is slow. Your weekly summary is built from everything received by Sunday evening.</p></div>
+        <div class="card tint" style="margin-top:12px"><b>If you are worried, call Maple Grove</b><p class="meta" style="margin-top:8px;line-height:1.55">Daylink is not an emergency alert. For care concerns, contact the facility directly.</p></div>
+        <button class="btn fill" data-go="summaries" style="margin-top:20px">Back to summaries</button>
+      </section>
+
+      <!-- 5 UPDATES -->
+      <section class="screen" id="s-updates" data-screen="updates" hidden>
+        <h2 class="t">Update preferences</h2>
+        <p class="sub">Your weekly summary about <span class="rn">Margaret</span></p>
+        <p class="lead" style="font-size:15.5px;line-height:1.5;margin-top:14px">Choose what your weekly summary covers and when it arrives. You can change these anytime.</p>
+        <h3 style="margin-top:22px">What should the summary cover?</h3>
+        <div class="prefs" id="prefs">
+          <button class="pref" role="checkbox" aria-checked="true"><span class="grow"><b>Meals</b><span class="d">Breakfast, lunch and dinner scans</span></span><span class="cb"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+          <button class="pref" role="checkbox" aria-checked="true"><span class="grow"><b>Medication time</b><span class="d">Scans at the care station</span></span><span class="cb"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+          <button class="pref" role="checkbox" aria-checked="false"><span class="grow"><b>Events &amp; activities</b><span class="d">Groups and social activities</span></span><span class="cb"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+          <button class="pref" role="checkbox" aria-checked="true"><span class="grow"><b>Mood</b><span class="d">How staff noticed they were feeling at scans</span></span><span class="cb"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+          <button class="pref" role="checkbox" aria-checked="true"><span class="grow"><b>Leaving &amp; returning</b><span class="d">Facility entrance scans</span></span><span class="cb"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+        </div>
+        <h3 style="margin-top:24px">Weekly summary</h3>
+        <div id="sched"></div>
+        <p class="note" id="freqnote">One weekly AI summary of the categories you choose. Included free with every Daylink account.</p>
+        <button class="card tint link" data-go="plans" style="margin-top:20px;display:flex">
+          <span style="flex:1"><b>Want live updates? Try Daylink Plus</b><span class="d">Get each scan as it happens. $9.99/month, or $6.99/month billed annually.</span></span>
+          <span class="ci"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span>
+        </button>
+        <div class="card tint" style="margin-top:20px">
+          <b style="font-size: 14px">A quieter way to stay connected</b>
+          <p class="meta" style="margin-top:8px;font-size: 14px;line-height:1.5">These are activity updates, not emergency alerts. Missing scans do not trigger medical warnings. Contact the facility for care concerns.</p>
+        </div>
+        <button class="card tint link" data-go="lock" style="margin-top:20px;display:flex">
+          <span class="badge" style="background:var(--card)"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span>
+          <span style="flex:1"><b>Preview your weekly alert</b><span class="d">See how it appears on your lock screen</span></span>
+          <span class="ci"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span>
+        </button>
+        <button class="btn fill" id="save" style="margin-top:20px">Save preferences</button>
+        <p class="note" style="margin-top:12px">Applies only to your notifications. <span class="rn">Margaret</span>’s routine and other caregivers’ choices stay the same.</p>
+      </section>
+
+      <!-- 7 PLANS -->
+      <section class="screen" id="s-plans" data-screen="plans" hidden>
+        <h2 class="t">Daylink plans</h2>
+        <p class="sub">Choose how you stay in touch with <span class="rn">Margaret</span></p>
+        <div class="card plan" style="margin-top:16px"><div class="row" style="justify-content:space-between"><b style="font-size:17px">Free</b><span class="pill">INCLUDED</span></div><p style="font-size:24px;font-weight:600;margin-top:6px">$0</p><p class="meta" style="margin-top:6px">A weekly AI summary of how <span class="rn">Margaret</span> is doing, sent once a week. Included with every Daylink account.</p></div>
+        <div class="card plan on" style="margin-top:12px"><div class="row" style="justify-content:space-between"><b style="font-size:17px">Daylink Plus</b><span class="pill plus">PLUS</span></div><p style="font-size:24px;font-weight:600;margin-top:6px">$9.99<span style="font-size:14px;font-weight:500"> /month</span></p><p class="meta" style="margin-top:6px">Live updates as each scan arrives, plus the Activity feed. Or $6.99/month when billed annually.</p></div>
+        <div class="card tint" style="margin-top:12px;display:flex;gap:12px;align-items:flex-start"><span class="badge" style="background:var(--card)"><svg class="i" viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7ZM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7Z"/></svg></span><span><b>Bracelet included</b><p class="meta" style="margin-top:6px"><span class="rn">Margaret</span>’s bracelet is covered in Maple Grove’s regular fees. There is no separate $50 charge for families.</p></span></div>
+        <button class="btn fill" id="plusbtn" style="margin-top:16px">Start Daylink Plus</button>
+        <p class="note">Cancel anytime. Your weekly summary stays free. This is a demo, so no payment is taken.</p>
+      </section>
+    </div>
+    <div class="ovl" id="ovl" hidden>
+      <div id="v-lock" hidden>
+        <div class="sb" aria-hidden="true"><span></span><span>●●●</span></div>
+        <div class="lockclock"><div class="dt">Wednesday, October 14</div><div class="tm">2:10</div></div>
+        <div class="notifs" style="top:300px">
+          <button class="notif" data-open="summaries"><span class="ai" id="ni1"></span><span class="nb"><span class="nh">DAYLINK<span>Sun</span></span><b><span class="rn">Margaret</span>’s weekly summary</b><span class="nt">Oct 8–14 · Her usual routine this week. Read the summary.</span></span></button>
+        </div>
+        <span class="lockctl" style="left:40px"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></span>
+        <span class="lockctl" style="right:40px"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+      </div>
+      <div id="v-home" hidden>
+        <div class="sb" aria-hidden="true"><span>2:10</span><span>●●●</span></div>
+        <button class="notif banner" data-open="events"><span class="ai" id="ni4"></span><span class="nb"><span class="nh">DAYLINK PLUS<span>now</span></span><b><span class="rn">Margaret</span> joined music group</b><span class="nt">Bracelet scan · Music room · 2:10 PM</span></span></button>
+        <div class="grid" id="appgrid"></div>
+        <div class="dock" id="dock"></div>
+      </div>
+      <div class="hbar"></div>
+      <button class="exitp" data-go="start">Exit preview</button>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+</div>
+
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+(function () {
+  var names = ['setup', 'btperm', 'btfind', 'bthelp', 'btconfirm', 'btday', 'btdone', 'start', 'summaries', 'activity', 'updates', 'plans', 'residents', 'guide', 'profile', 'mood'];
+  var parent = { summaries: 'start', activity: 'start', plans: 'start', residents: 'start', profile: 'start', guide: 'start', updates: 'profile', setup: 'residents', btperm: 'setup', btfind: 'btperm', bthelp: 'setup', btconfirm: 'btfind', btday: 'btconfirm', btdone: 'start' };
+  var plus = false;
+  var hist = [], curScreen = 'start';
+  var wave = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8a6 6 0 0 1 0 8M9 5a11 11 0 0 1 0 14"/><circle cx="17" cy="12" r="2"/></svg>';
+  var ovl = document.getElementById('ovl');
+  var scroller = document.getElementById('scroll');
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+  }
+
+  function go(name, fromHash, isBack) {
+    if (name === 'lock' || name === 'home') {
+      ovl.hidden = false;
+      document.getElementById('v-lock').hidden = name !== 'lock';
+      document.getElementById('v-home').hidden = name !== 'home';
+      document.querySelectorAll('#rail button').forEach(function (b) { b.setAttribute('aria-current', b.dataset.go === name ? 'true' : 'false'); });
+      if (!fromHash && location.hash !== '#' + name) { try { history.replaceState(null, '', '#' + name); } catch (e) { location.hash = name; } }
+      return;
+    }
+    ovl.hidden = true; closeRes();
+    if (names.indexOf(name) < 0) name = 'start';
+    if (name === 'activity' && !plus && !fromHash) { name = 'plans'; toast('Live activity is part of Daylink Plus. Start it here to try it.'); }
+    names.forEach(function (n) { document.getElementById('s-' + n).hidden = n !== name; });
+    if (!isBack && curScreen && curScreen !== name) hist.push(curScreen);
+    curScreen = name;
+    document.getElementById('hback').hidden = name === 'start';
+    document.getElementById('me').setAttribute('aria-current', name === 'profile' ? 'true' : 'false');
+    document.getElementById('resbar').hidden = !(name === 'start' || name === 'summaries' || name === 'activity' || name === 'mood');
+    document.querySelectorAll('#rail button').forEach(function (b) {
+      b.setAttribute('aria-current', b.dataset.go === name ? 'true' : 'false');
+    });
+    scroller.scrollTop = 0;
+    toastEl.classList.remove('show');
+    if (!fromHash && location.hash !== '#' + name) { try { history.replaceState(null, '', '#' + name); } catch (e) { location.hash = name; } }
+  }
+
+
+  /* Residents */
+  var RES = {
+    margaret: { n: 'Margaret Hayes', f: 'Margaret', i: 'MH', sub: 'Maple Grove · Long-term care',
+      short: 'Margaret seems to be keeping to her usual routine this week, joining 4 group activities.',
+      lead: 'Margaret seems to be keeping to her usual routine this week. She joined 4 group activities, including today’s music group, and most of her meals were recorded. Breakfast was usually between 8 and 9 AM. Staff most often noted her mood as calm or happy, and she seemed happiest during group activities.',
+      st: [12, 5, 4], mo: ['Breakfast 6 · Lunch 6 · Dining room', 'Usually around 8:30 AM · Care station', 'Including today’s music group at 2:10 PM'] },
+    harold: { n: 'Harold Reyes', f: 'Harold', i: 'HB', sub: 'Maple Grove · Long-term care',
+      short: 'Harold seems to be doing well this week. His routine looked steady, he joined most mealtimes, and he spent time with other residents in the dining room.',
+      lead: 'Harold seems to be doing well this week. His routine looked steady, he joined most mealtimes, and he spent time with other residents in the dining room. Staff most often noted his mood as calm, with his brightest moments in group activities.',
+      st: [12, 5, 4], mo: ['Two meal scans most days, at his usual times · Dining room', 'Medication times were recorded at his usual time · Care station', '4 group activities, including music group today at 2:10 PM'] },
+    ines: { n: 'Ines Okafor', f: 'Ines', i: 'IA', sub: 'Maple Grove · Long-term care',
+      short: 'Ines seems to be doing well this week. She was more social than usual, joined a music group, and her mealtimes stayed regular.',
+      lead: 'Ines seems to be doing well this week. She was more social than usual, joined a music group, and her mealtimes stayed regular. Staff most often noted her mood as happy, especially around mealtimes.',
+      st: [12, 5, 4], mo: ['Two meal scans most days, at her usual times · Dining room', 'Medication times were recorded at her usual time · Care station', '4 group activities, including music group today at 2:10 PM'] }
+  };
+  var MOOD = {
+    margaret: { days: ['Calm', 'Happy', 'Okay', 'Calm', 'Happy', 'Calm', 'Happy'], feed: ['Happy', 'Calm', 'Happy', 'Calm', 'Calm', 'Okay'],
+      sc: [4.0, 4.6, 3.0, 3.9, 4.5, 4.0, 4.7] },
+    harold: { days: ['Calm', 'Calm', 'Okay', 'Happy', 'Calm', 'Okay', 'Calm'], feed: ['Calm', 'Calm', 'Calm', 'Okay', 'Okay', 'Calm'],
+      sc: [3.9, 4.0, 3.0, 4.6, 3.9, 3.1, 4.0] },
+    ines: { days: ['Happy', 'Happy', 'Calm', 'Happy', 'Calm', 'Happy', 'Happy'], feed: ['Happy', 'Happy', 'Calm', 'Happy', 'Calm', 'Calm'],
+      sc: [4.7, 4.6, 3.9, 4.7, 4.0, 4.6, 4.8] }
+  };
+  var DAYS = ['Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed'];
+  var MORDER = ['Happy', 'Calm', 'Okay', 'Low', 'Upset'];
+  var MEYES = '<circle cx="9" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"/>';
+  var MFACE = {
+    Happy: '<path d="M8 13.5c1.2 3.2 6.8 3.2 8 0"/>',
+    Calm: '<path d="M9 14.5c1.5 1.3 4.5 1.3 6 0"/>',
+    Okay: '<path d="M9 15h6"/>',
+    Low: '<path d="M9 16c1.5-1.4 4.5-1.4 6 0"/>',
+    Upset: '<path d="M8.5 16.5c1.2-2.6 5.8-2.6 7 0"/><path d="M7.5 7.6l3 1.1M16.5 7.6l-3 1.1"/>'
+  };
+  function mface(m) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/>' + MEYES + MFACE[m] + '</svg>'; }
+  var SC = { Happy: 5, Calm: 4, Okay: 3, Low: 2, Upset: 1 };
+  /* mood counts per kind of scan this week: [Happy, Calm, Okay, Low, Upset] */
+  var MOODBY = {
+    margaret: { 'Group activities': [4, 0, 0, 0, 0], 'Meals': [5, 5, 2, 0, 0], 'Medication time': [0, 3, 2, 0, 0] },
+    harold: { 'Group activities': [2, 2, 0, 0, 0], 'Meals': [2, 8, 2, 0, 0], 'Medication time': [0, 3, 2, 0, 0] },
+    ines: { 'Meals': [10, 2, 0, 0, 0], 'Group activities': [3, 1, 0, 0, 0], 'Medication time': [0, 4, 1, 0, 0] }
+  };
+  var MTEXT = {
+    margaret: 'Margaret’s mood stayed between calm and happy all week. Friday, Monday and today were her brightest days, and Saturday was a little quieter. She seemed happiest during group activities, including today’s music group.',
+    harold: 'Harold’s mood was mostly calm this week. Sunday was his brightest day, and Saturday and Tuesday were a little flatter. He seemed happiest during group activities and settled at mealtimes.',
+    ines: 'Ines’s mood was bright most of the week. She was happy on five of seven days, and especially so around mealtimes: 10 of her 12 meals were noted as happy.'
+  };
+  function lvl(v) { return MORDER[Math.max(0, Math.min(4, 5 - Math.round(v)))]; }
+  function renderMood() {
+    var d = MOOD[cur], r = RES[cur];
+    var W = 320, H = 168, L = 26, R = 12, T = 18, B = 34, n = d.sc.length;
+    function X(i) { return L + (W - L - R) * i / (n - 1); }
+    function Y(v) { return T + (H - T - B) * (5 - v) / 4; }
+    var pts = d.sc.map(function (v, i) { return X(i).toFixed(1) + ',' + Y(v).toFixed(1); });
+    var hi = d.sc.indexOf(Math.max.apply(null, d.sc)), lo = d.sc.indexOf(Math.min.apply(null, d.sc));
+    var grid = [5, 3, 1].map(function (v) { return '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" class="gl"/>'; }).join('');
+    function endIcon(m, y) { return mface(m).replace('<svg ', '<svg class="ef" x="1" y="' + (y - 9) + '" width="18" height="18" '); }
+    var ends = endIcon('Happy', Y(5)) + endIcon('Upset', Y(1));
+    var dots = d.sc.map(function (v, i) {
+      var cls = i === hi ? 'dt hi' : i === lo ? 'dt lo' : 'dt';
+      return '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="' + (i === hi || i === lo ? 6 : 4.5) + '" class="' + cls + '"/>';
+    }).join('');
+    var days = DAYS.map(function (x, i) { return '<text x="' + X(i).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" class="dl">' + x + '</text>'; }).join('');
+    var area = 'M' + X(0).toFixed(1) + ',' + Y(1) + ' L' + pts.join(' L') + ' L' + X(n - 1).toFixed(1) + ',' + Y(1) + ' Z';
+    var chart = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Mood by day, ' + DAYS.map(function (x, i) { return x + ' ' + lvl(d.sc[i]); }).join(', ') + '">' +
+      grid + ends + '<path d="' + area + '" class="ar"/><polyline points="' + pts.join(' ') + '" class="ln"/>' + dots + days + '</svg>';
+    var by = MOODBY[cur], MC = { Happy: '#7fb98a', Calm: '#8fb8dc', Okay: '#cdd7e3', Low: '#e3cfa6', Upset: '#e3a79f' };
+    var list = Object.keys(by).map(function (k) { var c = by[k], tot = c.reduce(function (x, y) { return x + y; }, 0); return { k: k, c: c, tot: tot, hp: c[0] / tot }; }).sort(function (x, y) { return y.hp - x.hp || y.tot - x.tot; });
+    var rows = list.map(function (o, i) {
+      var seg = o.c.map(function (n, j) { return n ? '<i style="width:' + (n / o.tot * 100).toFixed(1) + '%;background:' + MC[MORDER[j]] + '" title="' + MORDER[j] + ' ' + n + '"></i>' : ''; }).join('');
+      var txt = o.c.map(function (n, j) { return n ? n + ' ' + MORDER[j].toLowerCase() : ''; }).filter(Boolean).join(' · ');
+      return '<div class="hrow"><div class="hl"><b>' + o.k + '' + '</b><span>' + o.tot + ' scans</span></div><div class="hb2">' + seg + '</div><span class="hs">' + Math.round(o.hp * 100) + '% happy</span><span class="ht">' + txt + '</span></div>';
+    }).join('');
+    document.getElementById('sm-mood').innerHTML =
+      '<p class="mhead">' + MTEXT[cur] + '</p>' +
+      '<h4 class="mh4">How mood changed through the week</h4><div class="mchart">' + chart + '</div>' +
+      '<div class="mkey"><span><i class="k hi"></i>Brightest day: ' + DAYS[hi] + '</span><span><i class="k lo"></i>Quietest day: ' + DAYS[lo] + '</span></div>' +
+      '<h4 class="mh4" style="margin-top:20px">When ' + r.f + ' was happiest</h4><div class="hlist">' + rows + '</div>' +
+      '<p class="meta" style="margin-top:14px;line-height:1.5">Based on the mood care staff chose at each scan. It is what they noticed in the moment, not a health assessment.</p>';
+    document.getElementById('hm-mood').textContent = MTEXT[cur].split(/(?<=\.)\s/)[0];
+    document.querySelectorAll('#list .mchip[data-m]').forEach(function (el) {
+      var m = d.feed[+el.dataset.m]; el.className = 'mchip m-' + m; el.innerHTML = mface(m) + m;
+    });
+  }
+  var cur = 'margaret';
+  var chevR = '<svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>';
+  function renderRes() {
+    var r = RES[cur];
+    document.getElementById('r-av').textContent = r.i;
+    document.getElementById('r-name').textContent = r.n;
+    document.getElementById('sm-sub').textContent = 'How ' + r.f + ' is doing this week';
+    document.getElementById('sm-lead').textContent = r.lead;
+    var lb = ['meals', 'medication', 'groups'];
+    document.getElementById('sm-stat').innerHTML = r.st.map(function (v, k) { return '<div><b>' + v + '</b><span>' + lb[k] + '</span></div>'; }).join('');
+    var ic = ['meal', 'med', 'grp'], tt = ['Meals', 'Medication time', 'Group activity'], sc = r.st;
+    document.getElementById('sm-moments').innerHTML = tt.map(function (t, k) {
+      return '<div class="moment">' + BADGE[ic[k]] + '<div class="mt"><div class="mh">' + t + '<span>' + sc[k] + ' scans</span></div><p>' + r.mo[k] + '</p></div></div>';
+    }).join('');
+    document.getElementById('resmenu').innerHTML = Object.keys(RES).map(function (k) {
+      var x = RES[k];
+      return '<button role="option" data-res="' + k + '" aria-selected="' + (k === cur) + '"><span class="av">' + x.i + '</span><span class="tx"><b>' + x.n + '</b><span>' + x.sub + '</span></span>' + (k === cur ? '<svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' : '') + '</button>';
+    }).join('');
+    document.getElementById('reslist').innerHTML = Object.keys(RES).map(function (k) {
+      var x = RES[k];
+      return '<button class="rescard' + (k === cur ? ' cur' : '') + '" data-res="' + k + '"><span class="av">' + x.i + '</span><span class="tx"><b>' + x.n + '</b><span>' + (k === cur ? 'Viewing now' : 'Open weekly summary') + '</span></span><span class="ci">' + chevR + '</span></button>';
+    }).join('');
+  }
+  var BADGE = {};
+  BADGE['meal'] = '<span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>';
+  BADGE['med'] = '<span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg></span>';
+  BADGE['grp'] = '<span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>';
+  BADGE['out'] = '<span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></span>';
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-res]'); if (!b) return;
+    cur = b.dataset.res; renderRes(); renderMood(); renderHome(); go('start');
+  });
+  renderRes();
+  renderMood();
+
+
+  function renderHome() {
+    var r = RES[cur];
+    document.getElementById('hm-lead').textContent = r.short;
+    document.getElementById('hm-next').textContent = 'Next summary arrives ' + sched.day + ' at ' + sched.time;
+    var d = document.getElementById('t-act-d');
+    d.innerHTML = plus ? 'Scans as they happen <span class="pill plus">ON</span>' : 'Live scans <span class="pill plus">PLUS</span>';
+    document.getElementById('t-plan-d').textContent = plus ? 'Daylink Plus is on' : 'You are on Free';
+    document.getElementById('pf-plan').textContent = plus ? 'Daylink Plus · $9.99/month' : 'Free · weekly summary';
+    document.getElementById('pf-sub').textContent = 'Caregiver for ' + r.n;
+    document.querySelectorAll('.rn').forEach(function (e) { e.textContent = r.f; });
+    document.getElementById('plusbtn').textContent = plus ? 'Daylink Plus is on' : 'Start Daylink Plus';
+    var h = document.getElementById('hm-hello'); h.textContent = 'Good afternoon';
+  }
+
+
+  /* Bracelet set-up */
+  var DEVS = [{ id: 'DL-48217F', sig: 'Strong signal · Closest' }, { id: 'DL-30951', sig: 'Weak signal · Further away' }];
+  var devSel = 0;
+  function renderDevs() {
+    document.getElementById('devs').innerHTML = DEVS.map(function (d, k) {
+      return '<button class="dev" role="radio" data-dev="' + k + '" aria-checked="' + (k === devSel) + '"><span class="badge">' + '<svg class="i" viewBox="0 0 24 24"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg>' + '</span><span class="tx"><b>Daylink band · ' + d.id + '</b><span>' + d.sig + '</span></span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>';
+    }).join('');
+    document.getElementById('btconnect').textContent = 'Connect to ' + DEVS[devSel].id;
+  }
+  renderDevs();
+  document.getElementById('devs').addEventListener('click', function (e) { var b = e.target.closest('[data-dev]'); if (b) { devSel = +b.dataset.dev; renderDevs(); } });
+  document.getElementById('btconnect').addEventListener('click', function () { document.getElementById('confid').textContent = DEVS[devSel].id; document.getElementById('confsig').textContent = 'Bluetooth · ' + DEVS[devSel].sig.split(' · ')[0]; go('btconfirm'); });
+  document.getElementById('btnotnow').addEventListener('click', function () { document.getElementById('hback').click(); });
+  document.getElementById('bttry').addEventListener('click', function () { document.getElementById('hback').click(); });
+  document.getElementById('btfinish').addEventListener('click', function () {
+    sched.q = 'weekly'; sched.day = document.getElementById('selday').value; sched.time = document.getElementById('seltime').value;
+    renderSched(); renderHome();
+    document.getElementById('doneday').textContent = sched.day + ' at ' + sched.time;
+    go('btdone');
+  });
+
+  /* Activity filters */
+  var count = document.getElementById('count');
+  function filter(f) {
+    document.querySelectorAll('#chips .chip').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.f === f ? 'true' : 'false'); });
+    var shown = 0;
+    document.querySelectorAll('#list .entry').forEach(function (e) {
+      var on = (f === 'all' || e.dataset.cat === f) && (!e.dataset.live || cur === 'margaret');
+      e.hidden = !on; e.style.display = on ? '' : 'none';
+      if (on) shown++;
+    });
+    document.getElementById('today-block').hidden = shown === 0;
+    count.textContent = 'Newest first · ' + shown + (shown === 1 ? ' scan' : ' scans');
+  }
+  document.getElementById('chips').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (b) filter(b.dataset.f);
+  });
+
+  /* Checkboxes (visit tasks, preferences) */
+  var saveBtn = document.getElementById('save');
+  function dirty() { saveBtn.textContent = 'Save preferences'; }
+  document.addEventListener('click', function (e) {
+    var cb = e.target.closest('[role="checkbox"]');
+    if (!cb) return;
+    cb.setAttribute('aria-checked', cb.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
+    if (cb.classList.contains('pref')) dirty();
+  });
+
+  /* Frequency and schedule dropdowns */
+  var DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  var TIMES = ['7:00 AM', '12:00 PM', '6:00 PM', '9:00 PM'];
+  var sched = { q: 'weekly', day: 'Sunday', time: '6:00 PM' };
+  var notes = {
+    daily: 'One notification for your selected categories. All scans remain available in Activity.',
+    weekly: 'One weekly AI summary of the categories you choose. Included free with every Daylink account.',
+    immediate: 'You will be notified as soon as a selected update arrives.'
+  };
+  var chev = '<svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
+  var check = '<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
+  var openMenu = null;
+  function row(label, key, items) {
+    return '<div class="sendrow"><span class="lb">' + label + '</span><button class="dd" data-dd="' + key + '" aria-haspopup="listbox" aria-expanded="false">' + sched[key] + '<span class="ci">' + chev + '</span></button>' +
+      '<div class="ddm" role="listbox" hidden>' + items.map(function (it) { return '<button role="option" data-key="' + key + '" data-val="' + it + '" aria-selected="' + (sched[key] === it) + '">' + it + (sched[key] === it ? check : '') + '</button>'; }).join('') + '</div></div>';
+  }
+  function renderSched() {
+    var h = '';
+    if (sched.q === 'daily') h = row('Send daily at', 'time', TIMES);
+    if (sched.q === 'weekly') h = row('Send weekly on', 'day', DAYS) + row('At', 'time', TIMES);
+    document.getElementById('sched').innerHTML = h;
+    document.getElementById('freqnote').textContent = notes[sched.q];
+    if (typeof renderHome === 'function' && document.getElementById('hm-next')) renderHome();
+    openMenu = null;
+  }
+  function setFreq(q) {
+    sched.q = q;
+    
+    renderSched();
+  }
+  document.getElementById('sched').addEventListener('click', function (e) {
+    var o = e.target.closest('[role="option"]');
+    if (o) { sched[o.dataset.key] = o.dataset.val; renderSched(); dirty(); e.stopPropagation(); return; }
+    var d = e.target.closest('.dd');
+    if (d) {
+      var m = d.parentNode.querySelector('.ddm'); var willOpen = m.hidden;
+      document.querySelectorAll('#sched .ddm').forEach(function (x) { x.hidden = true; });
+      document.querySelectorAll('#sched .dd').forEach(function (x) { x.setAttribute('aria-expanded', 'false'); });
+      m.hidden = !willOpen; d.setAttribute('aria-expanded', String(willOpen));
+      e.stopPropagation();
+    }
+  });
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('#sched')) return;
+    document.querySelectorAll('#sched .ddm').forEach(function (x) { x.hidden = true; });
+    document.querySelectorAll('#sched .dd').forEach(function (x) { x.setAttribute('aria-expanded', 'false'); });
+  });
+  renderSched();
+
+  /* Notification previews */
+  ['ni1', 'ni4'].forEach(function (id) { document.getElementById(id).innerHTML = wave; });
+  var G = {
+    Messages: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    Calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    Photos: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',
+    Camera: '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+    Clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    Maps: '<path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+    Notes: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/>',
+    Music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+    Mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+    Daylink: '<path d="M5 8a6 6 0 0 1 0 8M9 5a11 11 0 0 1 0 14"/><circle cx="17" cy="12" r="2"/>',
+    Browser: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
+    Settings: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+    Phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>'
+  };
+  function svg(k) { return '<svg viewBox="0 0 24 24">' + G[k] + '</svg>'; }
+  document.getElementById('appgrid').innerHTML = ['Messages', 'Calendar', 'Photos', 'Camera', 'Clock', 'Maps', 'Notes', 'Music', 'Mail', 'Daylink', 'Browser', 'Settings'].map(function (k) {
+    return k === 'Daylink'
+      ? '<button class="app dl" data-go="summaries" aria-label="Open Daylink, 1 new alert"><span class="t">' + svg(k) + '<span class="bd">1</span></span>' + k + '</button>'
+      : '<span class="app"><span class="t">' + svg(k) + '</span>' + k + '</span>';
+  }).join('');
+  document.getElementById('dock').innerHTML = ['Phone', 'Messages', 'Mail', 'Maps'].map(function (k) { return '<span class="t">' + svg(k) + '</span>'; }).join('');
+  document.addEventListener('click', function (e) {
+    var o = e.target.closest('[data-open]');
+    if (!o) return;
+    var d = o.dataset.open;
+    if (d === 'summaries') { go('summaries'); return; }
+    plus = true; renderHome(); filter(d); go('activity');
+  });
+
+
+  document.getElementById('plusbtn').addEventListener('click', function () {
+    plus = true; renderHome(); toast('Daylink Plus is on for this demo. Live activity is now open on Home.');
+  });
+  saveBtn.addEventListener('click', function () {
+    saveBtn.textContent = 'Saved';
+    toast('Preferences saved for your notifications.');
+  });
+
+  /* Global navigation and notes */
+  document.addEventListener('click', function (e) {
+    var f = e.target.closest('[data-filter]');
+    if (f) { filter(f.dataset.filter); go('activity'); return; }
+    var g = e.target.closest('[data-go]');
+    if (g) {
+      var dest = g.dataset.go;
+      if (dest === 'activity' && g.classList.contains('tab')) filter('all');
+      if (dest === 'activity' && g.classList.contains('btn')) filter('all');
+      if (dest === 'activity' && g.closest('#rail')) { plus = true; renderHome(); }
+      go(dest); return;
+    }
+    var n = e.target.closest('[data-note]');
+    if (n) toast(n.dataset.note);
+  });
+
+  var resbar = document.getElementById('resbar'), resmenu = document.getElementById('resmenu');
+  function closeRes() { resmenu.hidden = true; resbar.setAttribute('aria-expanded', 'false'); }
+  resbar.addEventListener('click', function (e) { var o = resmenu.hidden; resmenu.hidden = !o; resbar.setAttribute('aria-expanded', String(o)); e.stopPropagation(); });
+  document.addEventListener('click', function (e) { if (!e.target.closest('#resmenu') && !e.target.closest('#resbar')) closeRes(); });
+  resmenu.addEventListener('click', closeRes);
+  document.getElementById('hback').addEventListener('click', function () {
+    var prev = hist.pop() || parent[curScreen] || 'start';
+    go(prev, false, true);
+  });
+  window.addEventListener('hashchange', function () { go(location.hash.slice(1), true); });
+  renderHome();
+  filter('all');
+  plus = true; renderHome();
+  go(location.hash.slice(1) || 'activity', true);
+
+  /* Daylink Plus: Margaret's entries arrive as staff log them */
+  var loaded = Date.now(), rows = {}, list = document.getElementById('list'), state = document.getElementById('livestate');
+  var MOODS = ['Happy', 'Calm', 'Okay', 'Low', 'Upset'];
+  var KIND = { 'Breakfast': 'meals', 'Lunch': 'meals', 'Dinner': 'meals', 'Snack': 'meals', 'Medication time': 'medication', 'Group activity': 'events', 'Left Maple Grove': 'leaving', 'Returned to Maple Grove': 'leaving', 'Doctor visit': 'doctor' };
+  var MOUTH = { Happy: 'M8 13.5c1.2 3.2 6.8 3.2 8 0', Calm: 'M9 14.5c1.5 1.3 4.5 1.3 6 0', Okay: 'M9 15h6', Low: 'M9 16c1.5-1.4 4.5-1.4 6 0', Upset: 'M8.5 16.5c1.2-2.6 5.8-2.6 7 0' };
+  function face(m) { return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="' + MOUTH[m] + '"/></svg>'; }
+  document.getElementById('todayhead').textContent = 'Today · ' + new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  var banner = document.createElement('button');
+  banner.className = 'notif'; banner.hidden = true;
+  banner.style.cssText = 'position:absolute;z-index:40;left:12px;right:12px;top:10px;width:auto;background:#fff';
+  document.getElementById('phone').appendChild(banner);
+  var bannerT;
+  banner.addEventListener('click', function () { banner.hidden = true; cur = 'margaret'; renderRes(); renderHome(); filter('all'); go('activity'); });
+  function notify(x, time) {
+    banner.innerHTML = '<span class="ai">' + wave + '</span><span class="nb"><span class="nh">DAYLINK PLUS<span>now</span></span><b>New update about Margaret</b><span class="nt">' + x.activity + ' · Mood: ' + x.mood + ' · ' + time + '</span></span>';
+    banner.hidden = false; clearTimeout(bannerT);
+    bannerT = setTimeout(function () { banner.hidden = true; }, 6000);
+  }
+  function refilter() { var c = document.querySelector('#chips .chip[aria-pressed="true"]'); filter(c ? c.dataset.f : 'all'); }
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-res]')) refilter(); });
+  function place(id, x) {
+    if (!x || x.residentId !== 'margaret' && x.residentId !== 'mh' || !KIND.hasOwnProperty(x.activity) || MOODS.indexOf(x.mood) < 0) return;
+    var at = Number(x.at), time = new Date(at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    var el = document.createElement('div');
+    el.className = 'entry'; el.dataset.cat = KIND[x.activity]; el.dataset.live = '1'; el.dataset.at = at;
+    el.innerHTML = '<time>' + time + '</time><div class="tx"><b>' + x.activity + '</b><span>' + (x.manual ? 'Entered by staff' : 'Bracelet scan') + '</span><i class="mchip m-' + x.mood + '">' + face(x.mood) + x.mood + '</i></div><span class="ic">' + wave + '</span>';
+    var before = [].slice.call(list.children).filter(function (c) { return !c.dataset.live || Number(c.dataset.at) < at; })[0];
+    list.insertBefore(el, before || null); rows[id] = el;
+    return time;
+  }
+  if (!window.firebase) { state.textContent = 'Offline'; return; }
+  firebase.initializeApp({ apiKey: 'AIzaSyAbJ7-9rwNeEv0aFwhjIQDgULHjEpC-gl0', authDomain: 'daylink-cd26b.firebaseapp.com', projectId: 'daylink-cd26b' });
+  var start = new Date(); start.setHours(0, 0, 0, 0);
+  firebase.firestore().collection('entries').where('at', '>=', start.getTime()).onSnapshot({ includeMetadataChanges: true }, function (snap) {
+    state.textContent = snap.metadata.fromCache ? 'Reconnecting…' : 'Live updates on';
+    var changes = snap.docChanges(); if (!changes.length) return;
+    changes.forEach(function (c) {
+      var had = rows[c.doc.id];
+      if (had) { had.remove(); delete rows[c.doc.id]; }
+      if (c.type === 'removed') return;
+      var x = c.doc.data(), time = place(c.doc.id, x);
+      if (time && !had && c.type === 'added' && Number(x.at) > loaded - 60000) notify(x, time);
+    });
+    var times = Object.keys(rows).map(function (k) { return Number(rows[k].dataset.at); });
+    document.getElementById('lastrec').textContent = times.length ? 'Last received today at ' + new Date(Math.max.apply(null, times)).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + ' · Local times' : 'Waiting for new updates · Local times';
+    refilter();
+  }, function (err) { console.warn(err); state.textContent = 'Not connected: ' + err.code; });
+})();
+</script>
+
+</body></html>
