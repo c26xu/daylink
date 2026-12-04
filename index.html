@@ -214,6 +214,15 @@ html,body{height:100dvh}
 .mood svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; display: block; }
 .mood:hover { border-color: var(--accent); }
 .mood[aria-pressed="true"] { background: var(--sel); border-color: var(--accent); color: var(--selink); box-shadow: 0 0 0 2px var(--accent) inset; }
+.mood.m-Happy { --mc: #3f8a52; --mb: #e3f1e5; --ml: #bfdcc5; }
+.mood.m-Calm { --mc: #3f78ae; --mb: #e1edf9; --ml: #bcd6ee; }
+.mood.m-Okay { --mc: #6c7b8c; --mb: #eaeef2; --ml: #cfd7df; }
+.mood.m-Low { --mc: #a8741f; --mb: #f8eed8; --ml: #ecd7a8; }
+.mood.m-Upset { --mc: #b8483d; --mb: #f9e4e1; --ml: #eebdb7; }
+.mood[class*="m-"] { color: var(--mc); background: var(--mb); border-color: var(--ml); }
+.mood[class*="m-"]:hover { border-color: var(--mc); }
+.mood[class*="m-"][aria-pressed="true"] { background: var(--mb); border-color: var(--mc); color: var(--mc); box-shadow: 0 0 0 2px var(--mc) inset; }
+.mood[class*="m-"][aria-pressed="false"] { opacity: .88; }
 .target { cursor: pointer; border-radius: 50%; }
 .core { transition: transform .12s ease; }
 .target:active .core { transform: scale(.95); }
@@ -279,7 +288,7 @@ html,body{height:100dvh}
     { id: 'mh', name: 'Margaret Hayes', init: 'MH', room: 'Room 214', out: false },
     { id: 'hr', name: 'Harold Reyes', init: 'HR', room: 'Room 108', out: false },
     { id: 'io', name: 'Ines Okafor', init: 'IO', room: 'Room 221', out: false },
-    { id: 'wc', name: 'Walter Chen', init: 'WC', room: 'Room 117', out: false }
+    { id: 'wc', name: 'Walter Brennan', init: 'WB', room: 'Room 117', out: false }
   ];
   function nowMin() { var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
   var S = { online: true, view: 'home', clock: nowMin(), log: [], last: null, consent: [false, false, false], rec: { sec: 0, paused: false }, pend: null, man: { res: null, q: '', act: null, mood: null }, nid: 100, logRes: null, scanIdx: 0 };
@@ -310,7 +319,39 @@ html,body{height:100dvh}
     var e = { id: S.nid++, act: p.act, res: p.res, t: t, label: label(p.act, r, t), mood: p.mood, comment: (p.comment || '').trim(), manual: !!p.manual, pending: !S.online, prevOut: r.out };
     if (p.act === 'left') r.out = true;
     if (p.act === 'ret') r.out = false;
-    S.log.push(e); S.last = e; return e;
+    e.uid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); e.pending = true;
+    S.log.push(e); S.last = e;
+    queue({ uid: e.uid, body: { residentId: e.res, activity: e.label, mood: e.mood, comment: e.comment, manual: e.manual, at: Date.now() - (p.off || 0) * 60000 } });
+    return e;
+  }
+  /* Live sync to the admin log (Firestore). Unsent changes wait on the phone and retry. */
+  var API = 'https://firestore.googleapis.com/v1/projects/daylink-cd26b/databases/(default)/documents/entries/';
+  var FKEY = 'AIzaSyAbJ7-9rwNeEv0aFwhjIQDgULHjEpC-gl0', OUT = 'daylink-outbox', sending = false, memQ = [];
+  function readQ() { try { return JSON.parse(localStorage.getItem(OUT)) || []; } catch (e) { return memQ; } }
+  function writeQ(q) { memQ = q; try { localStorage.setItem(OUT, JSON.stringify(q)); } catch (e) {} }
+  function queue(op) { var q = readQ(); q.push(op); writeQ(q); setTimeout(flush, 0); }
+  function val(v) { return typeof v === 'boolean' ? { booleanValue: v } : typeof v === 'number' ? { integerValue: String(v) } : { stringValue: String(v) }; }
+  function flush() {
+    var op = readQ()[0]; if (!op || sending) return;
+    sending = true;
+    var opt = { method: op.remove ? 'DELETE' : 'PATCH', keepalive: true };
+    if (!op.remove) {
+      var f = {}; Object.keys(op.body).forEach(function (k) { f[k] = val(op.body[k]); });
+      opt.headers = { 'Content-Type': 'application/json' }; opt.body = JSON.stringify({ fields: f });
+    }
+    fetch(API + op.uid + '?key=' + FKEY, opt).then(function (r) {
+      if (!r.ok) throw new Error('Firebase ' + r.status);
+      writeQ(readQ().filter(function (o) { return !(o.uid === op.uid && !!o.remove === !!op.remove); }));
+      sending = false; sent(op.uid); flush();
+    }).catch(function (err) {
+      sending = false; console.warn(err);
+      toast(/Firebase/.test(err.message) ? 'Not sent: ' + err.message + '. Check the database rules.' : 'Not sent yet. Will retry.');
+    });
+  }
+  function sent(uid) {
+    var hit = false;
+    S.log.forEach(function (e) { if (e.uid === uid && e.pending) { e.pending = false; hit = true; } });
+    if (hit) { save(); if (S.view === 'home' || S.view === 'success') show(S.view); }
   }
   function toast(msg) {
     var t = $('toast'); if (!t) return;
@@ -348,7 +389,7 @@ html,body{height:100dvh}
     record: function () {
       var p = S.pend, r = res(p.res), t = S.clock - (p.off || 0), first = r.name.split(' ')[0];
       var acts = ACTS.map(function (k) { return '<button class="ck" role="checkbox" aria-checked="' + (p.act === k) + '" data-a="act" data-id="' + k + '"><span class="bx">' + I.tick + '</span><span class="lb">' + (k === 'meal' ? 'Meal · ' : '') + label(k, r, t) + '</span></button>'; }).join('');
-      var moods = MOODS.map(function (m) { return '<button class="mood" data-a="mood" data-id="' + m.id + '" aria-pressed="' + (p.mood === m.id) + '" aria-label="' + m.id + '">' + m.icon + '<span>' + m.id + '</span></button>'; }).join('');
+      var moods = MOODS.map(function (m) { return '<button class="mood m-' + m.id + '" data-a="mood" data-id="' + m.id + '" aria-pressed="' + (p.mood === m.id) + '" aria-label="' + m.id + '">' + m.icon + '<span>' + m.id + '</span></button>'; }).join('');
       var ready = p.act && p.mood;
       return '<div class="top"><button class="rcancel" data-a="cancel">Cancel</button><div class="sync"><span>' + fmt(t) + '</span></div></div>' +
         '<div class="who"><div class="av">' + r.init + '</div><div><b>' + r.name + '</b><span>' + r.room + ' · ' + (p.manual ? 'Entered by staff' : 'Found by bracelet') + (r.out ? ' · Currently out' : '') + '</span></div></div>' +
@@ -384,7 +425,7 @@ html,body{height:100dvh}
         ? '<div class="who" style="margin:0"><div class="av">' + sr.init + '</div><div><b>' + sr.name + '</b><span>' + sr.room + '</span></div><button class="u chg" data-a="mchange">Change</button></div>'
         : '<label class="srch"><span class="si">' + I.search + '</span><input id="msearch" type="search" autocomplete="off" placeholder="Search by name or room" value="' + m.q.replace(/"/g, '&quot;') + '" aria-label="Search residents"></label><div class="pick" id="mres" role="listbox" aria-label="Matching residents">' + mresults() + '</div>';
       var opts = ACTS.map(function (k) { return '<button class="ck" role="checkbox" aria-checked="' + (m.act === k) + '" data-a="mact" data-id="' + k + '"><span class="bx">' + I.tick + '</span><span class="lb">' + (k === 'meal' ? 'Meal · ' : '') + label(k, {}, t) + '</span></button>'; }).join('');
-      var moods = MOODS.map(function (x) { return '<button class="mood" data-a="mmood" data-id="' + x.id + '" aria-pressed="' + (m.mood === x.id) + '" aria-label="' + x.id + '">' + x.icon + '<span>' + x.id + '</span></button>'; }).join('');
+      var moods = MOODS.map(function (x) { return '<button class="mood m-' + x.id + '" data-a="mmood" data-id="' + x.id + '" aria-pressed="' + (m.mood === x.id) + '" aria-label="' + x.id + '">' + x.icon + '<span>' + x.id + '</span></button>'; }).join('');
       var ready = m.res && m.act && m.mood;
       return sub('Manual entry') + '<div class="scroll"><p class="fine" style="margin:0 0 4px;text-align:left">For a missing or damaged bracelet. The family app shows these as entered by staff. It is logged at the time you submit.</p>' +
         '<div class="label">Resident</div>' + who +
@@ -471,7 +512,7 @@ html,body{height:100dvh}
     if (a === 'complete') { addEntry(S.pend); S.pend = null; return show('success'); }
     if (a === 'undo') {
       var idx = S.log.findIndex(function (x) { return x.id === +id; });
-      if (idx > -1) { var x = S.log[idx]; res(x.res).out = x.prevOut; S.log.splice(idx, 1); }
+      if (idx > -1) { var x = S.log[idx]; res(x.res).out = x.prevOut; S.log.splice(idx, 1); if (x.uid) queue({ uid: x.uid, remove: true }); }
       var back = b.dataset.back || 'home'; show(back); return toast('Scan removed. Nothing was shared.');
     }
     if (a === 'consent') { S.consent = [false, false, false]; return show('consent'); }
@@ -489,8 +530,8 @@ html,body{height:100dvh}
     if (e.target.id === 'mact') { S.man.act = e.target.value; show('manual'); }
   });
 
-  setInterval(function () { S.clock = nowMin(); if (S.view === 'home') show('home'); }, 60000);
-  var KEY = 'daylink-v2-' + new Date().toDateString();
+  setInterval(function () { S.clock = nowMin(); flush(); if (S.view === 'home') show('home'); }, 60000);
+  var KEY = 'daylink-v3-' + new Date().toDateString();
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ log: S.log, nid: S.nid, scanIdx: S.scanIdx, out: RES.map(function (r) { return r.out; }) })); } catch (e) {} }
   function load() {
     try {
@@ -499,12 +540,15 @@ html,body{height:100dvh}
     } catch (e) {}
   }
   screen.addEventListener('click', function () { save(); });
+  window.addEventListener('online', flush);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { load(); flush(); } });
   var q = new URLSearchParams(location.search), rid = q.get('r');
   if (q.has('reset')) { try { localStorage.removeItem(KEY); } catch (e) {} } else load();
   if (q.has('r') || q.has('reset')) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
   if (!rid) show('home');
   else if (!res(rid)) show('unknown');
   else { S.pend = { res: rid, off: 0, act: null, mood: null, comment: '', manual: false }; show('record'); }
+  flush();
 })();
 </script>
 </body></html>
