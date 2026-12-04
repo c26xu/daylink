@@ -201,8 +201,47 @@ b, strong, h1, h2, h3, .btn, .pill, .chip, .tab, .seg button, .pbtn, .big, .link
 .fsbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .fsbtn.on{display:grid}
 html,body{height:100dvh}
+
+/* New flow: scan -> activity + mood on one page -> complete */
+.site { font-family: var(--head); font-weight: 600; font-size: 15px; color: var(--ink); }
+.rcancel { height: 44px; padding: 0 14px 0 4px; border-radius: 12px; color: var(--selink); font-family: var(--head); font-weight: 600; font-size: 15px; }
+.rcancel:hover { background: var(--track); }
+.acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.acts .chip { height: 52px; padding: 0 10px; text-align: center; font-size: 15px; }
+.acts .chip:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.moods { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.mood { border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 12px 2px 10px; display: grid; justify-items: center; gap: 6px; font-family: var(--head); font-size: 13px; font-weight: 600; color: var(--mute); text-align: center; }
+.mood svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.mood:hover { border-color: var(--accent); }
+.mood[aria-pressed="true"] { background: var(--sel); border-color: var(--accent); color: var(--selink); box-shadow: 0 0 0 2px var(--accent) inset; }
+.target { cursor: pointer; border-radius: 50%; }
+.core { transition: transform .12s ease; }
+.target:active .core { transform: scale(.95); }
+
+.srch { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 14px; background: var(--card); border: 1px solid var(--line2); border-radius: 16px; }
+.srch:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--sel); }
+.srch .si { width: 20px; height: 20px; color: var(--icon); flex: none; }
+.srch input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: var(--ink); }
+#mres { margin-top: 10px; }
+.field { position: relative; display: block; }
+.field select { width: 100%; height: 52px; padding: 0 44px 0 16px; background: var(--card); border: 1px solid var(--line2); border-radius: 16px; font: inherit; font-size: 16px; font-weight: 500; color: var(--ink); appearance: none; -webkit-appearance: none; cursor: pointer; }
+.field select:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px var(--sel); }
+.field .fc { position: absolute; right: 14px; top: 50%; width: 20px; height: 20px; margin-top: -10px; color: var(--icon); pointer-events: none; }
+.who .chg { margin-left: auto; height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line2); font-size: 14px; font-weight: 600; color: var(--selink); background: var(--card); }
+
+.cklist { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.ck { display: flex; align-items: center; gap: 14px; font-size: 15.5px; width: 100%; min-height: 42px; padding: 0 16px; border-bottom: 1px solid var(--line); font-size: 16px; font-weight: 500; color: var(--ink); }
+.ck:last-child { border-bottom: 0; }
+.ck:hover { background: var(--fill); }
+.ck .bx { width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--line2); background: var(--card); display: grid; place-items: center; flex: none; color: transparent; }
+.ck .bx svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ck[aria-checked="true"] .bx { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ck[aria-checked="true"] .lb { font-weight: 600; }
+.opt-tag { text-transform: none; letter-spacing: 0; font-weight: 500; }
+.cmt { width: 100%; resize: none; padding: 12px 14px; background: var(--card); border: 1px solid var(--line2); border-radius: 16px; font: inherit; font-size: 16px; line-height: 1.45; color: var(--ink); }
+.cmt:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px var(--sel); }
+.cm { font-style: italic; }
 @media (max-width:520px){.sbar{visibility:hidden;height:8px;padding:0}.stage{height:100dvh}.device{height:100%}}
-.target{cursor:default;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 </style>
 
 <div class="stage">
@@ -217,21 +256,25 @@ html,body{height:100dvh}
     wave: '<svg class="i" viewBox="0 0 24 24"><path d="M5 9a9 9 0 0 1 0 6M9 7a13 13 0 0 1 0 10M13 5a17 17 0 0 1 0 14"/><circle cx="19" cy="12" r="2" fill="currentColor" stroke="none"/></svg>',
     next: '<svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>',
     back: '<svg class="i" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>',
-    chev: '<svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>',
     check: '<svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>',
     tick: '<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>',
     list: '<svg class="i" viewBox="0 0 24 24"><path d="M3 5h.01M3 12h.01M3 19h.01M8 5h13M8 12h13M8 19h13"/></svg>',
     edit: '<svg class="i" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
     mic: '<svg class="i" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>',
-    x: '<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>'
+    x: '<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>',
+    search: '<svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+    chev: '<svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>'
   };
-  var LOC = {
-    dining: { name: 'Dining room', cat: 'Meals' },
-    care: { name: 'Care station', cat: 'Medication time' },
-    main: { name: 'Main entrance', cat: 'Leaving & returning' },
-    music: { name: 'Music room', cat: 'Events & activities' },
-    clinic: { name: 'Clinic scanner', cat: 'Doctor visits' }
-  };
+  var eyes = '<circle cx="9" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"/>';
+  function face(mouth, extra) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/>' + eyes + '<path d="' + mouth + '"/>' + (extra || '') + '</svg>'; }
+  var MOODS = [
+    { id: 'Happy', icon: face('M8 13.5c1.2 3.2 6.8 3.2 8 0') },
+    { id: 'Calm', icon: face('M9 14.5c1.5 1.3 4.5 1.3 6 0') },
+    { id: 'Okay', icon: face('M9 15h6') },
+    { id: 'Low', icon: face('M9 16c1.5-1.4 4.5-1.4 6 0') },
+    { id: 'Upset', icon: face('M8.5 16.5c1.2-2.6 5.8-2.6 7 0', '<path d="M7.5 7.6l3 1.1M16.5 7.6l-3 1.1"/>') }
+  ];
+  var ACTS = ['meal', 'med', 'event', 'left', 'ret', 'doc'];
   var RES = [
     { id: 'mh', name: 'Margaret Hayes', init: 'MH', room: 'Room 214', out: false },
     { id: 'hr', name: 'Harold Reyes', init: 'HR', room: 'Room 108', out: false },
@@ -239,32 +282,34 @@ html,body{height:100dvh}
     { id: 'wc', name: 'Walter Chen', init: 'WC', room: 'Room 117', out: false }
   ];
   function nowMin() { var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
-  var S = { loc: 'dining', online: true, view: 'home', clock: nowMin(), log: [], last: null, consent: [false, false, false], rec: { sec: 0, paused: false }, man: { res: null, loc: null, off: 0 }, nid: 100, logRes: null };
+  var S = { online: true, view: 'home', clock: nowMin(), log: [], last: null, consent: [false, false, false], rec: { sec: 0, paused: false }, pend: null, man: { res: null, q: '', act: null, mood: null }, nid: 100, logRes: null, scanIdx: 0 };
   var seed = [
-    ['dining', 'mh', 735, 'Lunch'], ['dining', 'hr', 730, 'Lunch'], ['dining', 'io', 722, 'Lunch'],
-    ['care', 'mh', 510, 'Medication time'], ['care', 'hr', 505, 'Medication time'],
-    ['main', 'mh', 645, 'Returned to Maple Grove'], ['main', 'mh', 540, 'Left Maple Grove'],
-    ['music', 'mh', 650, 'Music group'], ['music', 'io', 648, 'Music group']
+    ['meal', 'mh', 735, 'Lunch', 'Happy'], ['meal', 'hr', 730, 'Lunch', 'Calm'], ['meal', 'io', 722, 'Lunch', 'Okay'],
+    ['med', 'mh', 510, 'Medication time', 'Calm'], ['med', 'hr', 505, 'Medication time', 'Okay'],
+    ['ret', 'mh', 645, 'Returned to Maple Grove', 'Happy'], ['left', 'mh', 540, 'Left Maple Grove', 'Calm'],
+    ['event', 'mh', 650, 'Group activity', 'Happy'], ['event', 'io', 648, 'Group activity', 'Calm']
   ];
-  seed.filter(function (s) { return s[2] < S.clock; }).forEach(function (s, i) { S.log.push({ id: i, loc: s[0], res: s[1], t: s[2], label: s[3], manual: false, pending: false, prevOut: false }); });
+  seed.filter(function (s) { return s[2] < S.clock; }).forEach(function (s, i) { S.log.push({ id: i, act: s[0], res: s[1], t: s[2], label: s[3], mood: s[4], manual: false, pending: false, prevOut: false }); });
 
   var $ = function (id) { return document.getElementById(id); };
   var screen = $('screen'), dismissT, recT, toastT;
   function res(id) { return RES.filter(function (r) { return r.id === id; })[0]; }
   function fmt(m) { var h = Math.floor(m / 60) % 24, mm = m % 60, ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return h + ':' + (mm < 10 ? '0' : '') + mm + ' ' + ap; }
   function mealLabel(m) { if (m >= 300 && m < 630) return 'Breakfast'; if (m >= 630 && m < 840) return 'Lunch'; if (m >= 960 && m < 1140) return 'Dinner'; return 'Snack'; }
-  function label(loc, r, m) {
-    if (loc === 'dining') return mealLabel(m);
-    if (loc === 'care') return 'Medication time';
-    if (loc === 'main') return r.out ? 'Returned to Maple Grove' : 'Left Maple Grove';
-    if (loc === 'music') return 'Music group';
+  function label(act, r, m) {
+    if (act === 'meal') return mealLabel(m);
+    if (act === 'med') return 'Medication time';
+    if (act === 'left') return 'Left Maple Grove';
+    if (act === 'ret') return 'Returned to Maple Grove';
+    if (act === 'event') return 'Group activity';
     return 'Doctor visit';
   }
-  function latest(loc, n) { return S.log.filter(function (e) { return e.loc === loc; }).sort(function (a, b) { return b.t - a.t || b.id - a.id; }).slice(0, n); }
-  function addTap(rid, loc, manual) {
-    var r = res(rid), t = S.clock - (manual ? S.man.off : 0);
-    var e = { id: S.nid++, loc: loc, res: rid, t: t, label: label(loc, r, t), manual: !!manual, pending: !S.online, prevOut: r.out };
-    if (loc === 'main') r.out = !r.out;
+  function latestAll(n) { return S.log.slice().sort(function (a, b) { return b.t - a.t || b.id - a.id; }).slice(0, n); }
+  function addEntry(p) {
+    var r = res(p.res), t = S.clock - (p.off || 0);
+    var e = { id: S.nid++, act: p.act, res: p.res, t: t, label: label(p.act, r, t), mood: p.mood, comment: (p.comment || '').trim(), manual: !!p.manual, pending: !S.online, prevOut: r.out };
+    if (p.act === 'left') r.out = true;
+    if (p.act === 'ret') r.out = false;
     S.log.push(e); S.last = e; return e;
   }
   function toast(msg) {
@@ -274,38 +319,58 @@ html,body{height:100dvh}
   }
   function pendingCount() { return S.log.filter(function (e) { return e.pending; }).length; }
 
+  function esc(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function mresults() {
+    var q = S.man.q.trim().toLowerCase();
+    if (!q) return '<p class="fine" style="margin:6px 0 0;text-align:left">Type a name or room number.</p>';
+    var hits = RES.filter(function (r) { return r.name.toLowerCase().indexOf(q) > -1 || r.room.toLowerCase().indexOf(q) > -1; });
+    if (!hits.length) return '<p class="fine" style="margin:6px 0 0;text-align:left">No resident matches “' + S.man.q.replace(/</g, '&lt;') + '”.</p>';
+    return hits.map(function (r) { return '<button class="opt" role="option" data-a="mpick" data-id="' + r.id + '"><span class="av" style="width:40px;height:40px;font-size:14px">' + r.init + '</span><span class="g"><b>' + r.name + '</b><span class="d">' + r.room + '</span></span></button>'; }).join('');
+  }
   function top() {
-    return '<div class="top"><button class="locbtn" data-a="loc" aria-label="Scanner location: ' + LOC[S.loc].name + '. Change"><span class="dot"></span>' + LOC[S.loc].name + '<span class="ci">' + I.chev + '</span></button>' +
+    return '<div class="top"><span class="site">Maple Grove scanner</span>' +
       '<div class="sync' + (S.online ? '' : ' off') + '"><i></i><span>' + (S.online ? 'Online<br>Synced ' + fmt(S.clock - 1) : 'Offline') + '</span></div></div>';
   }
   function sub(title, back) { return '<div class="subhead"><button class="bk" data-a="' + (back || 'home') + '" aria-label="Back"><i>' + I.back + '</i></button><h2>' + title + '</h2></div>'; }
 
   var V = {
     home: function () {
-      var rows = latest(S.loc, 3).map(function (e) { return '<div class="rrow"><time>' + fmt(e.t) + '</time><div><b>' + res(e.res).name + '</b> <span>· ' + e.label + (e.pending ? ' · Waiting to sync' : '') + '</span></div></div>'; }).join('');
+      var rows = latestAll(3).map(function (e) { return '<div class="rrow"><time>' + fmt(e.t) + '</time><div><b>' + res(e.res).name + '</b> <span>· ' + e.label + (e.mood ? ' · ' + e.mood : '') + (e.pending ? ' · Waiting to sync' : '') + '</span></div></div>'; }).join('');
       var pc = pendingCount();
       return top() +
         (S.online ? '' : '<div class="offline">No connection. Scans are saved on this scanner' + (pc ? ' (' + pc + ' waiting)' : '') + ' and sent when it reconnects.</div>') +
-        '<div class="target"><div class="core"><i>' + I.wave + '</i></div></div>' +
-        '<div class="prompt" aria-live="polite"><b>Hold bracelet to the reader</b><span>Waiting for a scan</span></div>' +
-        '<div class="asrow"><span>Recording as</span><b>' + LOC[S.loc].cat + (S.loc === 'dining' ? ' · ' + mealLabel(S.clock) : '') + '</b></div>' +
-        '<div class="sec"><span>Latest here</span></div>' +
+        '<button class="target" data-a="scan" aria-label="Simulate a bracelet scan"><div class="core"><i>' + I.wave + '</i></div></button>' +
+        '<div class="prompt" aria-live="polite"><b>Hold bracelet to the reader</b><span>Tap the circle to simulate a scan</span></div>' +
+        '<div class="sec"><span>Latest scans</span></div>' +
         (rows ? '<div class="rows">' + rows + '</div>' : '<div class="empty">No scans yet today.</div>') +
         '<div class="actions"><button class="big" data-a="manual"><i>' + I.edit + '</i>Manual entry</button><button class="big" data-a="log"><i>' + I.list + '</i>Today’s log</button></div>';
     },
+    record: function () {
+      var p = S.pend, r = res(p.res), t = S.clock - (p.off || 0), first = r.name.split(' ')[0];
+      var acts = ACTS.map(function (k) { return '<button class="ck" role="checkbox" aria-checked="' + (p.act === k) + '" data-a="act" data-id="' + k + '"><span class="bx">' + I.tick + '</span><span class="lb">' + (k === 'meal' ? 'Meal · ' : '') + label(k, r, t) + '</span></button>'; }).join('');
+      var moods = MOODS.map(function (m) { return '<button class="mood" data-a="mood" data-id="' + m.id + '" aria-pressed="' + (p.mood === m.id) + '" aria-label="' + m.id + '">' + m.icon + '<span>' + m.id + '</span></button>'; }).join('');
+      var ready = p.act && p.mood;
+      return '<div class="top"><button class="rcancel" data-a="cancel">Cancel</button><div class="sync"><span>' + fmt(t) + '</span></div></div>' +
+        '<div class="who"><div class="av">' + r.init + '</div><div><b>' + r.name + '</b><span>' + r.room + ' · ' + (p.manual ? 'Entered by staff' : 'Found by bracelet') + (r.out ? ' · Currently out' : '') + '</span></div></div>' +
+        '<div class="scroll"><div class="label">What activity?</div><div class="cklist" role="group" aria-label="Activity">' + acts + '</div>' +
+        '<div class="label">How is ' + first + ' feeling?</div><div class="moods" role="group" aria-label="Mood">' + moods + '</div>' +
+        '<div class="label">Comment <span class="opt-tag">(optional)</span></div><textarea id="rcomment" class="cmt" rows="2" maxlength="300" placeholder="Add a note for the care team">' + esc(p.comment || '') + '</textarea></div>' +
+        '<div class="stack"><button class="big primary full" data-a="complete"' + (ready ? '' : ' disabled') + '>Complete</button>' +
+        (ready ? '' : '<p class="fine" style="margin:0">Choose an activity and a mood to finish.</p>') + '</div>';
+    },
     success: function () {
-      var e = S.last, r = res(e.res), clinic = e.loc === 'clinic';
-      var note = e.loc === 'care' ? 'Time and place only. Doses are still recorded in your medication system.' : e.loc === 'dining' ? 'Time and place only. This doesn’t confirm a meal was eaten.' : 'A scan records time and place only.';
+      var e = S.last, r = res(e.res), doc = e.act === 'doc';
+      var note = e.act === 'med' ? 'Records the time. Doses are still recorded in your medication system.' : e.act === 'meal' ? 'Records the time. It doesn’t confirm a meal was eaten.' : 'Records the time and what staff saw.';
       return '<div class="okmark" role="img" aria-label="Recorded"><i>' + I.check + '</i></div>' +
-        '<div class="prompt" aria-live="polite"><b>' + (e.pending ? 'Saved on scanner' : 'Recorded') + '</b><span>' + (e.pending ? 'Will sync when online' : 'Shared with Margaret’s caregivers'.replace('Margaret’s', r.name.split(' ')[0] + '’s')) + '</span></div>' +
+        '<div class="prompt" aria-live="polite"><b>' + (e.pending ? 'Saved on scanner' : 'Recorded') + '</b><span>' + (e.pending ? 'Will sync when online' : 'Shared with ' + r.name.split(' ')[0] + '’s caregivers') + '</span></div>' +
         '<div class="who"><div class="av">' + r.init + '</div><div><b>' + r.name + '</b><span>' + r.room + ' · Maple Grove</span></div></div>' +
-        '<div class="ev"><b>' + e.label + '</b><span>' + LOC[e.loc].name + ' · ' + fmt(e.t) + '</span></div>' +
+        '<div class="ev"><b>' + e.label + '</b><span>Mood: ' + e.mood + ' · ' + fmt(e.t) + '</span>' + (e.comment ? '<span class="cm">“' + esc(e.comment) + '”</span>' : '') + '</div>' +
         '<p class="fine">' + note + '</p>' +
         '<button class="undo" data-a="undo" data-id="' + e.id + '">Not ' + r.name.split(' ')[0] + '? Undo</button>' +
         '<div class="stack">' +
-        (clinic ? '<button class="big full" data-a="consent"><i>' + I.mic + '</i>Recording options</button>' : '') +
-        '<button class="big ' + (clinic ? '' : 'primary ') + 'full" data-a="home">Done</button>' +
-        (clinic ? '' : '<div class="timer" aria-hidden="true"><i></i></div>') + '</div>';
+        (doc ? '<button class="big full" data-a="consent"><i>' + I.mic + '</i>Recording options</button>' : '') +
+        '<button class="big ' + (doc ? '' : 'primary ') + 'full" data-a="home">Done</button>' +
+        (doc ? '' : '<div class="timer" aria-hidden="true"><i></i></div>') + '</div>';
     },
     unknown: function () {
       return '<div class="okmark" style="background:var(--track);color:var(--icon)" role="img" aria-label="Not recognised"><i>' + I.x + '</i></div>' +
@@ -314,19 +379,18 @@ html,body{height:100dvh}
         '<div class="stack"><button class="big primary full" data-a="home">Try again</button><button class="big full" data-a="manual">Manual entry</button></div>';
     },
     manual: function () {
-      var m = S.man;
-      var rl = RES.map(function (r) { return '<button class="opt" role="radio" aria-checked="' + (m.res === r.id) + '" data-a="mres" data-id="' + r.id + '"><span class="av" style="width:40px;height:40px;font-size: 14px">' + r.init + '</span><span class="g"><b>' + r.name + '</b><span class="d">' + r.room + '</span></span><span class="tick">' + I.tick + '</span></button>'; }).join('');
-      var cl = Object.keys(LOC).map(function (k) { return '<button class="chip" data-a="mloc" data-id="' + k + '" aria-pressed="' + (m.loc === k) + '">' + LOC[k].cat + '</button>'; }).join('');
-      var tl = [[0, 'Now'], [5, '5 min ago'], [15, '15 min ago']].map(function (o) { return '<button class="chip" data-a="moff" data-id="' + o[0] + '" aria-pressed="' + (m.off === o[0]) + '">' + o[1] + '</button>'; }).join('');
-      return sub('Manual entry') + '<div class="scroll"><p class="fine" style="margin:0 0 4px;text-align:left">For a missing or damaged bracelet. The family app shows these as entered by staff.</p>' +
-        '<div class="label">Resident</div><div class="pick" role="radiogroup">' + rl + '</div>' +
-        '<div class="label">What happened</div><div class="chips">' + cl + '</div>' +
-        '<div class="label">When</div><div class="chips">' + tl + '</div></div>' +
-        '<div class="stack"><button class="big primary full" data-a="msave"' + (m.res && m.loc ? '' : ' disabled') + '>Save entry</button></div>';
-    },
-    location: function () {
-      var l = Object.keys(LOC).map(function (k) { return '<button class="opt" role="radio" aria-checked="' + (S.loc === k) + '" data-a="setloc" data-id="' + k + '"><span class="g"><b>' + LOC[k].name + '</b><span class="d">Records ' + LOC[k].cat.toLowerCase() + '</span></span><span class="tick">' + I.tick + '</span></button>'; }).join('');
-      return sub('Scanner location') + '<div class="scroll"><div class="pick" role="radiogroup">' + l + '</div><p class="fine" style="text-align:left;margin:14px 0 0">The location decides which update category a scan belongs to.</p></div>';
+      var m = S.man, sr = m.res ? res(m.res) : null, t = S.clock;
+      var who = sr
+        ? '<div class="who" style="margin:0"><div class="av">' + sr.init + '</div><div><b>' + sr.name + '</b><span>' + sr.room + '</span></div><button class="u chg" data-a="mchange">Change</button></div>'
+        : '<label class="srch"><span class="si">' + I.search + '</span><input id="msearch" type="search" autocomplete="off" placeholder="Search by name or room" value="' + m.q.replace(/"/g, '&quot;') + '" aria-label="Search residents"></label><div class="pick" id="mres" role="listbox" aria-label="Matching residents">' + mresults() + '</div>';
+      var opts = ACTS.map(function (k) { return '<button class="ck" role="checkbox" aria-checked="' + (m.act === k) + '" data-a="mact" data-id="' + k + '"><span class="bx">' + I.tick + '</span><span class="lb">' + (k === 'meal' ? 'Meal · ' : '') + label(k, {}, t) + '</span></button>'; }).join('');
+      var moods = MOODS.map(function (x) { return '<button class="mood" data-a="mmood" data-id="' + x.id + '" aria-pressed="' + (m.mood === x.id) + '" aria-label="' + x.id + '">' + x.icon + '<span>' + x.id + '</span></button>'; }).join('');
+      var ready = m.res && m.act && m.mood;
+      return sub('Manual entry') + '<div class="scroll"><p class="fine" style="margin:0 0 4px;text-align:left">For a missing or damaged bracelet. The family app shows these as entered by staff. It is logged at the time you submit.</p>' +
+        '<div class="label">Resident</div>' + who +
+        '<div class="label">What activity?</div><div class="cklist" role="group" aria-label="What activity?">' + opts + '</div>' +
+        '<div class="label">' + (sr ? 'How is ' + sr.name.split(' ')[0] + ' feeling?' : 'Mood') + '</div><div class="moods" role="group" aria-label="Mood">' + moods + '</div></div>' +
+        '<div class="stack"><button class="big primary full" data-a="msave"' + (ready ? '' : ' disabled') + '>Save entry</button></div>';
     },
     log: function () {
       var rows = RES.map(function (r) {
@@ -342,14 +406,15 @@ html,body{height:100dvh}
       var mine = S.log.filter(function (e) { return e.res === r.id; }).sort(function (a, b) { return b.t - a.t || b.id - a.id; });
       var rows = mine.map(function (e) {
         var canUndo = S.clock - e.t < 10 && e.id >= 100;
-        return '<div class="logrow"><time>' + fmt(e.t) + '</time><div class="m"><b>' + e.label + '</b><span>' + LOC[e.loc].name + (e.manual ? ' · By staff' : '') + (e.pending ? ' · Waiting to sync' : '') + '</span></div>' + (canUndo ? '<button class="u" data-a="undo" data-id="' + e.id + '" data-back="logres">Undo</button>' : '') + '</div>';
+        return '<div class="logrow"><time>' + fmt(e.t) + '</time><div class="m"><b>' + e.label + '</b><span>Mood: ' + e.mood + (e.manual ? ' · By staff' : '') + (e.pending ? ' · Waiting to sync' : '') + '</span>' + (e.comment ? '<span class="cm">“' + esc(e.comment) + '”</span>' : '') + '</div>' + (canUndo ? '<button class="u" data-a="undo" data-id="' + e.id + '" data-back="logres">Undo</button>' : '') + '</div>';
       }).join('');
       return sub(r.name, 'log') + '<div class="scroll"><p class="fine" style="margin:0 0 6px;text-align:left">' + r.room + ' · ' + mine.length + (mine.length === 1 ? ' scan' : ' scans') + ' today · Newest first</p>' +
         (rows || '<div class="empty" style="margin:0">No scans yet today.</div>') +
         '<p class="fine" style="text-align:left;margin:12px 0 0">Undo is available for 10 minutes after a scan.</p></div>';
     },
     consent: function () {
-      var items = [['Margaret has agreed to be recorded', 'Ask her directly before you start'], ['Everyone present has agreed', 'Anyone in the room can say no'], ['The clinic allows recording', 'Follow clinic rules']];
+      var nm = S.last ? res(S.last.res).name.split(' ')[0] : 'The resident';
+      var items = [[nm + ' has agreed to be recorded', 'Ask directly before you start'], ['Everyone present has agreed', 'Anyone in the room can say no'], ['The clinic allows recording', 'Follow clinic rules']];
       var ok = S.consent.every(Boolean);
       var l = items.map(function (it, i) { return '<button class="opt" role="checkbox" aria-checked="' + S.consent[i] + '" data-a="cons" data-id="' + i + '"><span class="tick">' + I.tick + '</span><span class="g"><b>' + it[0] + '</b><span class="d">' + it[1] + '</span></span></button>'; }).join('');
       return sub('Recording options', 'success') + '<div class="scroll"><p class="fine" style="margin:0 0 10px;text-align:left">No recording · Consent required to record. A visit scan never starts a recording on its own.</p><div class="pick">' + l + '</div></div>' +
@@ -357,14 +422,14 @@ html,body{height:100dvh}
     },
     recording: function () {
       var s = S.rec.sec, t = ('0' + Math.floor(s / 60)).slice(-2) + ':' + ('0' + (s % 60)).slice(-2);
-      return '<div class="top"><div class="rec' + (S.rec.paused ? ' paused' : '') + '" role="status"><i></i>' + (S.rec.paused ? 'Paused' : 'Recording') + '</div><div class="sync"><span>' + LOC.clinic.name + '</span></div></div>' +
+      return '<div class="top"><div class="rec' + (S.rec.paused ? ' paused' : '') + '" role="status"><i></i>' + (S.rec.paused ? 'Paused' : 'Recording') + '</div><div class="sync"><span>Doctor visit</span></div></div>' +
         '<div class="clock" id="clk">' + t + '</div>' +
         '<div class="prompt"><span>Routine check-in with Dr. Patel</span></div>' +
         '<p class="fine">Everyone present has agreed. Stop at any time.</p>' +
         '<div class="actions"><button class="big" data-a="recpause">' + (S.rec.paused ? 'Resume' : 'Pause') + '</button><button class="big primary" data-a="recstop">Stop and save</button></div>';
     },
     saved: function () {
-      return '<div class="okmark"><i>' + I.check + '</i></div><div class="prompt"><b>Recording saved</b><span>' + 'Draft summary will wait for review' + '</span></div>' +
+      return '<div class="okmark"><i>' + I.check + '</i></div><div class="prompt"><b>Recording saved</b><span>Draft summary will wait for review</span></div>' +
         '<p class="fine">A transcript and draft summary appear only after a consented recording. Review before sharing with the family.</p>' +
         '<div class="stack"><button class="big primary full" data-a="home">Back to scanner</button></div>';
     }
@@ -374,7 +439,7 @@ html,body{height:100dvh}
     clearTimeout(dismissT); clearInterval(recT);
     S.view = view;
     screen.innerHTML = '<div class="sbar" aria-hidden="true"><span>' + fmt(S.clock).replace(/ [AP]M/, '') + '</span><i>●●●</i></div><div class="view">' + V[view]() + '</div><div class="hind"></div><div class="toast" id="toast" role="status" aria-live="polite"></div>';
-    if (view === 'success' && S.last && S.last.loc !== 'clinic') dismissT = setTimeout(function () { if (S.view === 'success') show('home'); }, 7000);
+    if (view === 'success' && S.last && S.last.act !== 'doc') dismissT = setTimeout(function () { if (S.view === 'success') show('home'); }, 7000);
     if (view === 'recording' && !S.rec.paused) startTick();
   }
   function startTick() {
@@ -390,16 +455,20 @@ html,body{height:100dvh}
     var b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
     var a = b.dataset.a, id = b.dataset.id;
     if (a === 'home') return show('home');
-    if (a === 'loc') return show('location');
+    if (a === 'scan') { var rr = RES[S.scanIdx++ % RES.length]; S.pend = { res: rr.id, off: 0, act: null, mood: null, comment: '', manual: false }; return show('record'); }
     if (a === 'log') return show('log');
     if (a === 'logres') { S.logRes = id; return show('logres'); }
-    if (a === 'manual') { S.man = { res: null, loc: null, off: 0 }; return show('manual'); }
+    if (a === 'manual') { S.man = { res: null, q: '', act: null, mood: null }; return show('manual'); }
     if (a === 'success') return show('success');
-    if (a === 'setloc') { S.loc = id; show('home'); return toast('Scanner set to ' + LOC[id].name); }
-    if (a === 'mres') { S.man.res = id; return show('manual'); }
-    if (a === 'mloc') { S.man.loc = id; return show('manual'); }
-    if (a === 'moff') { S.man.off = +id; return show('manual'); }
-    if (a === 'msave') { addTap(S.man.res, S.man.loc, true); show('home'); return toast('Entry saved · Marked as entered by staff'); }
+    if (a === 'mpick') { S.man.res = id; return show('manual'); }
+    if (a === 'mact') { S.man.act = id; return show('manual'); }
+    if (a === 'mchange') { S.man.res = null; return show('manual'); }
+    if (a === 'mmood') { S.man.mood = id; return show('manual'); }
+    if (a === 'msave') { addEntry({ res: S.man.res, act: S.man.act, mood: S.man.mood, off: 0, manual: true }); return show('success'); }
+    if (a === 'act') { S.pend.act = id; return show('record'); }
+    if (a === 'mood') { S.pend.mood = id; return show('record'); }
+    if (a === 'cancel') { S.pend = null; show('home'); return toast('Cancelled. Nothing was recorded.'); }
+    if (a === 'complete') { addEntry(S.pend); S.pend = null; return show('success'); }
     if (a === 'undo') {
       var idx = S.log.findIndex(function (x) { return x.id === +id; });
       if (idx > -1) { var x = S.log[idx]; res(x.res).out = x.prevOut; S.log.splice(idx, 1); }
@@ -412,36 +481,30 @@ html,body{height:100dvh}
     if (a === 'recstop') return show('saved');
   });
 
+  screen.addEventListener('input', function (e) {
+    if (e.target.id === 'rcomment' && S.pend) { S.pend.comment = e.target.value; return; }
+    if (e.target.id === 'msearch') { S.man.q = e.target.value; var box = $('mres'); if (box) box.innerHTML = mresults(); }
+  });
+  screen.addEventListener('change', function (e) {
+    if (e.target.id === 'mact') { S.man.act = e.target.value; show('manual'); }
+  });
+
   setInterval(function () { S.clock = nowMin(); if (S.view === 'home') show('home'); }, 60000);
-  var KEY = 'daylink-scanner-' + new Date().toDateString();
-  function save() { try { localStorage.setItem(KEY, JSON.stringify({ loc: S.loc, log: S.log, nid: S.nid, out: RES.map(function (r) { return r.out; }) })); } catch (e) {} }
+  var KEY = 'daylink-v2-' + new Date().toDateString();
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ log: S.log, nid: S.nid, scanIdx: S.scanIdx, out: RES.map(function (r) { return r.out; }) })); } catch (e) {} }
   function load() {
     try {
       var d = JSON.parse(localStorage.getItem(KEY)); if (!d) return;
-      S.loc = d.loc; S.log = d.log; S.nid = d.nid; d.out.forEach(function (o, i) { RES[i].out = o; });
+      S.log = d.log; S.nid = d.nid; S.scanIdx = d.scanIdx; d.out.forEach(function (o, i) { RES[i].out = o; });
     } catch (e) {}
   }
-  function tap(rid) {
-    load(); S.clock = nowMin();
-    if (!res(rid)) return show('unknown');
-    addTap(rid, S.loc, false); save(); show('success');
-  }
-  /* save after every on-screen action */
   screen.addEventListener('click', function () { save(); });
-  /* backup: tap a corner of the blue circle (top-left, top-right, bottom-left, bottom-right) */
-  screen.addEventListener('click', function (e) {
-    var t = e.target.closest('.target'); if (!t) return;
-    var b = t.getBoundingClientRect();
-    var i = (e.clientX > b.left + b.width / 2 ? 1 : 0) + (e.clientY > b.top + b.height / 2 ? 2 : 0);
-    tap(RES[i].id);
-  });
-  window.addEventListener('storage', function () { load(); if (S.view === 'home') show('home'); });
-  var q = new URLSearchParams(location.search);
-  if (q.has('reset')) { try { localStorage.removeItem(KEY); } catch (e) {} }
-  else load();
-  var rid = q.get('r');
+  var q = new URLSearchParams(location.search), rid = q.get('r');
+  if (q.has('reset')) { try { localStorage.removeItem(KEY); } catch (e) {} } else load();
   if (q.has('r') || q.has('reset')) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
-  if (rid) tap(rid); else show('home');
+  if (!rid) show('home');
+  else if (!res(rid)) show('unknown');
+  else { S.pend = { res: rid, off: 0, act: null, mood: null, comment: '', manual: false }; show('record'); }
 })();
 </script>
 </body></html>
